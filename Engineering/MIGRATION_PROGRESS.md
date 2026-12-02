@@ -359,3 +359,43 @@ This exact SHA is the accepted MiniMacro3 baseline for the FastFingers4 F3
 integration. Further MM3 executable changes require another version increment
 and exact-SHA Local Validator acceptance.
 
+## MM3-LOCAL-CI-005 acceptance and remaining FF4 diagnostic-parity blocker
+
+Saved Local Validator result:
+
+- request: `MM3-LOCAL-CI-005`, attempt 1;
+- tested executable SHA:
+  `3bef096ef84e87a883a00bd9ebed81e853818a0d`;
+- validator: `1.0.2`;
+- result: **PASS**;
+- version progression: `3.0.1 -> 3.0.2`;
+- SDK: `10.0.404`;
+- Core target: `net10.0`;
+- restore/build: PASS, 0 warnings, 0 errors;
+- Smoke: `1480 passed, 0 failed`;
+- CoreConsumer, public CLI, native quality, Windows legacy interop and Windows
+  native DPI ABI gates: PASS;
+- physical mixed-DPI owner evidence remains explicitly unverified.
+
+The opt-in `MacroCompiler(allowNextStageBuiltins: false)` boundary is therefore
+accepted for the behavior it currently tests, while default MM3 behavior remains
+unchanged.
+
+A subsequent direct parity audit found one remaining diagnostic mismatch before
+FF4 may consume this mode. `SemanticChecker` disables the seven next-stage
+fallback built-ins, but its `ExpressionTypeInference` still recognizes their
+MM3 return kinds. The frozen FF4 embedded engine does not.
+
+Concrete consequence: in compatibility mode an expression such as
+`type_of(1) - 1` can report both `MM2-E-UNKNOWN-FUNCTION` and an additional
+`MM2-E-BINARY-TYPE` because `type_of` is still inferred as String. The
+frozen embedded engine treats the unknown function as unknown-typed and does not
+emit that secondary type diagnostic. Number-returning next-stage names can
+similarly create secondary boolean/type diagnostics.
+
+This is a demonstrated F3 diagnostic-parity blocker. The next MM3 executable
+checkpoint must make `ExpressionTypeInference` honor the same
+`allowNextStageBuiltins` policy while preserving provider-function type
+precedence and all default MM3 behavior. It requires a new major-3 version and
+exact-SHA Local Validator acceptance before FF4 integration continues.
+
