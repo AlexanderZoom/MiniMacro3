@@ -71,3 +71,16 @@ Acceptance evidence:
 - owner VM reported clean working tree after push.
 
 MiniMacro3 framework migration must use `5d838451bc2c74d93523717def4f0b7192a7f372` as its accepted imported legacy starting point, with later preparation-document commits allowed on top.
+
+
+## Local Validator 1.0.1 startup fix
+
+Windows restart acceptance exposed a validator-package configuration defect: both watchdog workers exited immediately because `watchdog_stale_seconds=5400` was not greater than the maximum check timeout (5400) plus the worker's mandatory 120-second safety margin. The watchdog hosts themselves remained alive and hit their hourly worker-start limit.
+
+Corrected package: `FF4-MM3-LocalValidator-1.0.1.zip`.
+
+Package SHA-256: `a78b48e9965fcba719b29e1488647f1e3e964d248b65a00e9dcb19bacc850cc0`.
+
+Changes are intentionally limited to validator infrastructure: both config templates now use `watchdog_stale_seconds=6000`, and `SmokeTest.ps1` rejects any future config violating the timeout margin. No FF4/MM3 product code is changed.
+
+Windows runtime acceptance remains pending until both restarted watchdog stacks stay alive and LocalValidator processes are observed after applying the corrected config.
