@@ -1,0 +1,8 @@
+{
+  "task_id": "MM3-LOCAL-CI-003",
+  "attempt": 1,
+  "commit": "bdb5e1daa9b18758f8d4ff3d6258e710797e8d07",
+  "checks": [
+    "mm3-ci-gate"
+  ]
+}
