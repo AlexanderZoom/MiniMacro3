@@ -1,10 +1,13 @@
 # Local validation for FF4 / MiniMacro3
 
-Validator package prepared from the proven FF3 local-validator design:
+Current validator infrastructure version: **1.0.2**.
 
-- package: `FF4-MM3-LocalValidator-1.0.1.zip`
-- package SHA-256: `d153c8b39bda2bd5a3e9c365de047044582d5f262d84d34731eb3b8150e1b7c6`
-- core version: `1.0.1`
+Canonical package is stored once in the FastFingers4 master migration repository:
+
+- repository: `AlexanderZoom/FastFingers4`
+- package: `Engineering/LOCAL_VALIDATION/packages/FF4-MM3-LocalValidator-1.0.2.zip`
+- package SHA-256: `3ccc01e6e8089e8bf80edb00fd3108c517dce2312f696482c07c976aefc50ce7`
+- source snapshot for task/status handling: `AlexanderZoom/FastFingers4/Engineering/LOCAL_VALIDATION/validator-src/1.0.2/LocalValidator.ps1`
 - FF4 gate: `2.0.1`
 - MM3 gate: `1.0.1`
 - remote validator self-update: disabled initially
@@ -28,9 +31,53 @@ Do not create a request until the requested commit exists on the corresponding `
 
 A request is not PASS. PASS exists only when the validator stores a result JSON for the exact requested SHA.
 
-The package has passed static package/hash/JSON checks in the preparation environment. A real Windows `SmokeTest.ps1` and first repository initialization are still pending and must not be inferred.
+## Runtime task/status visibility
 
+Validator 1.0.2 writes a single current-state line to:
 
-Validator 1.0.1 fixes the startup configuration invariant: `watchdog_stale_seconds` is 6000 seconds, which is greater than the 5400-second maximum check timeout plus the required 120-second safety margin. SmokeTest now verifies this invariant.
+- FF4: `C:\FF4Validator\runtime\current-status.txt`
+- MM3: `C:\MM3Validator\runtime\current-status.txt`
 
-Scheduled Task watchdog startup in 1.0.1 also uses `-WindowStyle Hidden`, so the background validator does not leave visible console windows after logon.
+It also appends every transition to:
+
+- FF4: `C:\FF4Validator\runtime\status.log`
+- MM3: `C:\MM3Validator\runtime\status.log`
+
+Line format:
+
+`UTC=<time> PROJECT=<FF4|MM3> TASK=<task-id> ATTEMPT=<n> STATUS=<state> CHECK=<check> SHA=<commit> DETAIL=<text>`
+
+Example:
+
+`UTC=2026-12-02T10:15:00Z PROJECT=MM3 TASK=MM3-LOCAL-CI-001 ATTEMPT=1 STATUS=RUNNING CHECK=mm3-headless SHA=<40hex> DETAIL=check started`
+
+States used by the validator:
+
+- `IDLE`
+- `PREPARING`
+- `FETCHING`
+- `RUNNING`
+- `CHECK_PASS`
+- `CHECK_FAIL`
+- `CHECK_TIMEOUT`
+- `CHECK_ERROR`
+- `PUBLISHING`
+- final `PASS`, `FAIL`, or `ERROR`
+
+Useful PowerShell commands:
+
+```powershell
+Get-Content C:\MM3Validator\runtime\current-status.txt
+Get-Content C:\MM3Validator\runtime\status.log -Tail 30 -Wait
+Get-Content C:\FF4Validator\runtime\status.log -Tail 30 -Wait
+```
+
+The watchdog may run hidden; these files are the supported human-readable status surface.
+
+## Startup fixes retained from 1.0.1
+
+- `watchdog_stale_seconds=6000`, greater than the 5400-second maximum check timeout plus the mandatory 120-second safety margin;
+- `SmokeTest.ps1` checks this invariant;
+- Scheduled Task watchdog startup uses `-WindowStyle Hidden`.
+
+Package 1.0.2 has passed package/static/hash checks in the preparation environment. Real Windows runtime acceptance for 1.0.2 is still pending and must not be inferred until the owner VM runs the updated package.
