@@ -39,3 +39,12 @@ Next:
 4. install MM3/FF4 validator instances on the Windows VM, run SmokeTest, and initialize result branches;
 5. establish MiniMacro3 version 3.0.0 and create the first exact-SHA MM3 validation request;
 6. begin MiniMacro3 target-framework migration first; FF4 code migration waits for accepted MM3 modern-.NET baseline.
+
+
+## Preparation note: Windows-safe baseline import
+
+The MiniMacro3 bootstrap was hardened in commit `d51d6d90fc348d4fc5f0c0f4c0b6cbb0eb69c939`.
+
+It now verifies/stages exact frozen MiniMacro2 Git blob SHA + file mode in the Git index rather than relying on re-hashed Windows working-tree bytes. This avoids false parity failures caused by line-ending materialization.
+
+The owner VM log showed the full MiniMacro2 source set staged, but the commit initially failed only because Git author identity was not configured. The MiniMacro3 baseline is not accepted until the successful commit is pushed and GitHub state is verified.
