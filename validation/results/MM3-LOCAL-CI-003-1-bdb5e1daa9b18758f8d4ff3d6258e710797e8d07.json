@@ -1,0 +1,21 @@
+{
+    "schema":  "mm3-local-validator/v1",
+    "validator":  "1.0.2",
+    "task_id":  "MM3-LOCAL-CI-003",
+    "attempt":  1,
+    "commit":  "bdb5e1daa9b18758f8d4ff3d6258e710797e8d07",
+    "status":  "FAIL",
+    "started_utc":  "2026-12-02T11:12:59.6565962Z",
+    "finished_utc":  "2026-12-02T11:13:03.5483088Z",
+    "checks":  [
+                   {
+                       "name":  "mm3-headless",
+                       "status":  "FAIL",
+                       "exit_code":  1,
+                       "duration_ms":  1429,
+                       "local_log":  "runtime/logs/MM3-LOCAL-CI-003-1-bdb5e1da-1cee912b/mm3-headless.log",
+                       "log_tail":  "STDOUT:\r\n\r\nSTDERR:\r\n\u001b[31;1mException: \u001b[0mC:\\MM3Validator\\MM3Gate.ps1:118\r\n\u001b[36;1mLine |\u001b[0m\r\n\u001b[36;1m\u001b[36;1m 118 | \u001b[0m         \u001b[36;1mthrow \"Executable MiniMacro3 files changed after the last ver\u001b[0m :\r\n\u001b[36;1m     | \u001b[31;1m         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\u001b[0m\r\n\u001b[36;1m\u001b[31;1m\u001b[31;1m\u001b[36;1m     | \u001b[31;1mExecutable MiniMacro3 files changed after the last version commit 4e4e30753dbcae6a622163286e6c21321c4e83d3. Bump\u001b[0m\r\n\u001b[36;1m\u001b[31;1m\u001b[31;1m\u001b[36;1m\u001b[31;1m\u001b[36;1m     | \u001b[31;1mVersionPrefix/PackageVersion/FileVersion in the accepted checkpoint. Files: tools/check_quality_gate.py\u001b[0m\r\n\u001b[36;1m\u001b[31;1m\u001b[31;1m\u001b[36;1m\u001b[31;1m\u001b[36;1m\u001b[31;1m\u001b[0m\r\n\r\nRUNNER_DIAGNOSTICS:\r\n"
+                   }
+               ],
+    "error":  ""
+}
