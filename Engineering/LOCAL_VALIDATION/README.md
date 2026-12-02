@@ -2,9 +2,9 @@
 
 Validator package prepared from the proven FF3 local-validator design:
 
-- package: `FF4-MM3-LocalValidator-1.0.0.zip`
-- package SHA-256: `888c91d5f37bb3ae7710861e5188b92dd445695b109459bdc80afc8f069f28a1`
-- core version: `1.0.0`
+- package: `FF4-MM3-LocalValidator-1.0.1.zip`
+- package SHA-256: `a78b48e9965fcba719b29e1488647f1e3e964d248b65a00e9dcb19bacc850cc0`
+- core version: `1.0.1`
 - FF4 gate: `2.0.1`
 - MM3 gate: `1.0.1`
 - remote validator self-update: disabled initially
@@ -29,3 +29,6 @@ Do not create a request until the requested commit exists on the corresponding `
 A request is not PASS. PASS exists only when the validator stores a result JSON for the exact requested SHA.
 
 The package has passed static package/hash/JSON checks in the preparation environment. A real Windows `SmokeTest.ps1` and first repository initialization are still pending and must not be inferred.
+
+
+Validator 1.0.1 fixes the startup configuration invariant: `watchdog_stale_seconds` is 6000 seconds, which is greater than the 5400-second maximum check timeout plus the required 120-second safety margin. SmokeTest now verifies this invariant.
