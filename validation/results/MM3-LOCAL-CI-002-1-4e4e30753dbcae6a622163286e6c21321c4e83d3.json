@@ -1,0 +1,21 @@
+{
+    "schema":  "mm3-local-validator/v1",
+    "validator":  "1.0.2",
+    "task_id":  "MM3-LOCAL-CI-002",
+    "attempt":  1,
+    "commit":  "4e4e30753dbcae6a622163286e6c21321c4e83d3",
+    "status":  "FAIL",
+    "started_utc":  "2026-12-02T11:11:39.1630113Z",
+    "finished_utc":  "2026-12-02T11:11:50.4117267Z",
+    "checks":  [
+                   {
+                       "name":  "mm3-headless",
+                       "status":  "FAIL",
+                       "exit_code":  1,
+                       "duration_ms":  8610,
+                       "local_log":  "runtime/logs/MM3-LOCAL-CI-002-1-4e4e3075-8c26f49e/mm3-headless.log",
+                       "log_tail":  "STDOUT:\r\nVERSION PROGRESSION PASS: 1.2.0 -\u003e 3.0.0; versionCommit=4e4e30753dbcae6a622163286e6c21321c4e83d3\r\nDOTNET SDK: 10.0.404\r\nCORE TARGET: net10.0\r\n=== existing MiniMacro behavioral CI ===\r\n\u003e C:\\Program Files\\Git\\bin\\bash.exe scripts/ci-dotnet.validator.tmp.sh\r\nSTATIC_AUDIT source_files=139 max_lines=786 acceptance=76 issues=0\r\nDOC_AUDIT shipped_codes=112 documented_rows=112 keywords=20 examples=6 issues=0\r\nHEADLESS_AUDIT source_files=139 negative_controls=8 issues=0\r\nQUALITY_POLICY_AUDIT projects=12 negative_controls=9 issues=1\r\nFAIL: Missing or extra SDK project: [\u0027MiniMacro2.DiagnosticSmoke\u0027]\r\n\r\nSTDERR:\r\n\u001b[31;1mException: \u001b[0mC:\\MM3Validator\\MM3Gate.ps1:20\r\n\u001b[36;1mLine |\u001b[0m\r\n\u001b[36;1m\u001b[36;1m  20 | \u001b[0m     if ($code -ne 0) { \u001b[36;1mthrow \"$Label failed with exit code $code\"\u001b[0m }\r\n\u001b[36;1m     | \u001b[31;1m                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\u001b[0m\r\n\u001b[36;1m\u001b[31;1m\u001b[31;1m\u001b[36;1m     | \u001b[31;1mexisting MiniMacro behavioral CI failed with exit code 1\u001b[0m\r\n\u001b[36;1m\u001b[31;1m\u001b[31;1m\u001b[36;1m\u001b[31;1m\u001b[0m\r\n\r\nRUNNER_DIAGNOSTICS:\r\n"
+                   }
+               ],
+    "error":  ""
+}
