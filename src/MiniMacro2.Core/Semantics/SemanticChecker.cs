@@ -26,7 +26,7 @@ namespace MiniMacro2.Core.Semantics
         internal SemanticChecker(CommandCatalog catalog, bool allowNextStageBuiltins)
         {
             _catalog = catalog;
-            _types = new ExpressionTypeInference(catalog);
+            _types = new ExpressionTypeInference(catalog, allowNextStageBuiltins);
             _allowNextStageBuiltins = allowNextStageBuiltins;
         }
         internal IReadOnlyList<Diagnostic> Check(ScriptDocument document)
@@ -543,7 +543,7 @@ namespace MiniMacro2.Core.Semantics
             => BuiltinFunctions.IsExtensionBuiltin(name)
                 && (_allowNextStageBuiltins || !IsNextStageBuiltin(name));
 
-        private static bool IsNextStageBuiltin(string name)
+        internal static bool IsNextStageBuiltin(string name)
         {
             switch (name)
             {

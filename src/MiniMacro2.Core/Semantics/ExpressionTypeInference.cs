@@ -10,8 +10,17 @@ namespace MiniMacro2.Core.Semantics
     internal sealed class ExpressionTypeInference
     {
         private readonly CommandCatalog _catalog;
+        private readonly bool _allowNextStageBuiltins;
         private IReadOnlyDictionary<string, MacroValueKind?>? _procedureResults;
-        internal ExpressionTypeInference(CommandCatalog catalog) { _catalog = catalog; }
+
+        internal ExpressionTypeInference(CommandCatalog catalog)
+            : this(catalog, true) { }
+
+        internal ExpressionTypeInference(CommandCatalog catalog, bool allowNextStageBuiltins)
+        {
+            _catalog = catalog;
+            _allowNextStageBuiltins = allowNextStageBuiltins;
+        }
 
         internal void SetProcedureResults(IReadOnlyDictionary<string, MacroValueKind?> results)
             => _procedureResults = results;
@@ -93,6 +102,8 @@ namespace MiniMacro2.Core.Semantics
                 return result;
             if (_catalog.TryGet(name, out var descriptor) && descriptor.Kind == CommandKind.Function)
                 return descriptor.ResultKind;
+            if (!_allowNextStageBuiltins && SemanticChecker.IsNextStageBuiltin(name))
+                return null;
             switch (name)
             {
                 case "text":

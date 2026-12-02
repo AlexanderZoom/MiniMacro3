@@ -108,6 +108,20 @@ internal static class NextStageLanguageTests
                 d => d.Code == "MM2-E-UNKNOWN-MACRO"),
                 "compatibility run classification");
 
+            var stringCascade = compiler.Compile(
+                "log text(type_of(1) - 1)\n", registry);
+            Assert(!stringCascade.Success &&
+                stringCascade.Diagnostics.Any(d => d.Code == "MM2-E-UNKNOWN-FUNCTION") &&
+                !stringCascade.Diagnostics.Any(d => d.Code == "MM2-E-BINARY-TYPE"),
+                "compatibility unknown string builtin must not leak static type");
+
+            var numberCascade = compiler.Compile(
+                "if bit_and(1, 1) { log \"x\" }\n", registry);
+            Assert(!numberCascade.Success &&
+                numberCascade.Diagnostics.Any(d => d.Code == "MM2-E-UNKNOWN-FUNCTION") &&
+                !numberCascade.Diagnostics.Any(d => d.Code == "MM2-E-CONDITION-TYPE"),
+                "compatibility unknown numeric builtin must not leak static type");
+
             var existingExtension = compiler.Compile("log text(floor(1.5))\n", registry);
             Assert(existingExtension.Success && existingExtension.Program != null,
                 "pre-existing extension builtin remains available");

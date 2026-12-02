@@ -1,11 +1,11 @@
 <Project>
   <PropertyGroup>
     <!-- Package/file version for the FF4 compatibility integration checkpoint. -->
-    <VersionPrefix>3.0.2</VersionPrefix>
-    <PackageVersion>3.0.2</PackageVersion>
+    <VersionPrefix>3.0.3</VersionPrefix>
+    <PackageVersion>3.0.3</PackageVersion>
 
     <!-- Keep CLR assembly binding stable for existing .NET Framework 4.8 hosts. -->
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
-    <FileVersion>3.0.2.0</FileVersion>
+    <FileVersion>3.0.3.0</FileVersion>
   </PropertyGroup>
 </Project>
