@@ -317,3 +317,45 @@ Acceptance requires a saved Local Validator result for exact SHA
 `3bef096ef84e87a883a00bd9ebed81e853818a0d`. Commit creation and GitHub
 workflow status are not PASS.
 
+## Accepted FF4 compatibility baseline 3.0.2
+
+Accepted executable checkpoint:
+
+`3bef096ef84e87a883a00bd9ebed81e853818a0d`
+
+Version:
+
+`3.0.2` / file version `3.0.2.0`
+
+Acceptance evidence:
+
+- Local Validator request: `MM3-LOCAL-CI-005`, attempt 1;
+- saved result:
+  `validation/results/MM3-LOCAL-CI-005-1-3bef096ef84e87a883a00bd9ebed81e853818a0d.json`;
+- validator: `1.0.2`;
+- result: **PASS**;
+- .NET SDK: `10.0.404`;
+- Core target: `net10.0`;
+- version progression: `3.0.1 -> 3.0.2`;
+- full solution build: 0 warnings, 0 errors;
+- Smoke: `1480 passed, 0 failed`;
+- independent CoreConsumer: PASS;
+- public CLI positive/negative integration gates: PASS;
+- native quality gates: PASS;
+- Windows legacy interop acceptance: PASS;
+- Windows native DPI ABI acceptance: PASS.
+
+The result explicitly reports
+`HOST03_PHYSICAL_MIXED_DPI_NOT_VERIFIED`; no physical mixed-DPI owner PASS is
+inferred.
+
+The new smoke count includes the FF4 compatibility-mode assertion. Default
+`new MacroCompiler()` next-stage behavior remains accepted; the opt-in
+`allowNextStageBuiltins: false` path hides only the seven standalone
+next-stage fallback built-ins while preserving older extension built-ins and
+provider shadowing.
+
+This exact SHA is the accepted MiniMacro3 baseline for the FastFingers4 F3
+integration. Further MM3 executable changes require another version increment
+and exact-SHA Local Validator acceptance.
+
