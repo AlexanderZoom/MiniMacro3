@@ -173,3 +173,21 @@ This checkpoint starts from the accepted frozen MiniMacro3 baseline and changes 
 No MiniMacro language semantics, public commands/signatures, namespaces, assembly names, runtime source logic, or legacy fixture source were changed.
 
 Acceptance is pending a saved local-validator result for the exact candidate SHA. Commit creation and request creation are not PASS.
+
+
+## M1 validator-harness compatibility correction
+
+GitHub CI on candidate `4e4e30753dbcae6a622163286e6c21321c4e83d3` exposed a pre-existing harness inventory defect before restore/build:
+
+- `tools/check_quality_gate.py` enumerated the repository SDK projects but omitted the already-existing baseline project `MiniMacro2.DiagnosticSmoke`;
+- the quality policy therefore failed with `Missing or extra SDK project: ['MiniMacro2.DiagnosticSmoke']`;
+- no runtime source or MiniMacro semantics were implicated;
+- Windows .NET 10 native DPI ABI and legacy interop workflows both completed successfully on the same candidate SHA.
+
+Harness-only correction commit:
+
+`bdb5e1daa9b18758f8d4ff3d6258e710797e8d07`
+
+The correction only adds `MiniMacro2.DiagnosticSmoke` to the expected project inventory. MiniMacro3 executable inputs and version remain unchanged at `3.0.0`.
+
+GitHub Actions evidence is diagnostic only; acceptance still requires the saved local-validator result for an exact SHA.
