@@ -1,6 +1,6 @@
 # MiniMacro3 migration progress
 
-Status: M1 / .NET 10 MIGRATION CANDIDATE / VALIDATOR 1.0.2 WINDOWS/E2E ACCEPTED / PRODUCT-GATE PENDING
+Status: M1 ACCEPTED / MINIMACRO3 .NET 10 BASELINE FROZEN FOR FF4 INTEGRATION
 
 Frozen source:
 `AlexanderZoom/MiniMacro2@0c45eed25d8a2b7d605f6c97af42f478c5e4037d`
@@ -216,3 +216,37 @@ Version:
 No runtime source logic or MiniMacro semantics changed in this checkpoint.
 
 Acceptance requires a saved Local Validator result for this exact SHA.
+
+
+## Accepted MiniMacro3 .NET 10 baseline
+
+Accepted executable checkpoint:
+
+`1130cd3d65040e0c77b58045bd19c678af111942`
+
+Version:
+
+`3.0.1` / file version `3.0.1.0`
+
+Acceptance evidence:
+
+- Local Validator request: `MM3-LOCAL-CI-004`, attempt 1;
+- saved result: `validation/results/MM3-LOCAL-CI-004-1-1130cd3d65040e0c77b58045bd19c678af111942.json`;
+- validator: `1.0.2`;
+- result: `PASS`;
+- .NET SDK observed by validator: `10.0.404`;
+- Core target: `net10.0`;
+- version progression: `3.0.0 -> 3.0.1`;
+- restore/build: PASS, 0 warnings, 0 errors;
+- Smoke: `1479 passed, 0 failed`;
+- independent CoreConsumer: PASS;
+- public CLI integration and negative gates: PASS;
+- native quality gates: PASS;
+- Windows legacy interop acceptance: PASS;
+- Windows native DPI ABI acceptance: PASS.
+
+The validator explicitly did not claim physical mixed-DPI owner evidence; that physical acceptance remains unverified and is not required to freeze this headless/runtime migration baseline.
+
+No production runtime C# source was changed by the .NET 10 migration checkpoint. The accepted diff from the pre-migration preparation head is limited to target frameworks, SDK/version/build wiring, migration harness compatibility, and the package-version test expectation.
+
+This exact SHA is now the frozen MiniMacro3 baseline to integrate into FastFingers4. Further MM3 changes require a new executable checkpoint, version increment where applicable, and a new exact-SHA Local Validator PASS.
