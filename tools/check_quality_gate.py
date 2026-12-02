@@ -14,7 +14,7 @@ PROJECTS = {
     'MiniMacro2.Core', 'MiniMacro2.Automation', 'MiniMacro2.Compatibility',
     'MiniMacro2.Cli', 'MiniMacro2.Smoke', 'MiniMacro2.CoreConsumer',
     'MiniMacro2.LegacyInterop', 'MiniMacro2.DpiAcceptance', 'MiniMacro2.Storage',
-    'MiniMacro2.Net48Consumer', 'MiniMacro2.Coordination',
+    'MiniMacro2.Net48Consumer', 'MiniMacro2.Coordination', 'MiniMacro2.DiagnosticSmoke',
 }
 
 
