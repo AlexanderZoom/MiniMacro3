@@ -449,3 +449,41 @@ Acceptance is pending an exact-SHA Local Validator result for
 `7d839c630d77b13f4c27968d3bd019f7f838d8b2`. No PASS is inferred from the
 commit itself or from GitHub Actions.
 
+## Accepted FF4 diagnostic-parity baseline 3.0.3
+
+Accepted executable checkpoint:
+
+`7d839c630d77b13f4c27968d3bd019f7f838d8b2`
+
+Version:
+
+`3.0.3` / file version `3.0.3.0`.
+
+Acceptance evidence:
+
+- Local Validator request: `MM3-LOCAL-CI-006`, attempt 1;
+- saved result:
+  `validation/results/MM3-LOCAL-CI-006-1-7d839c630d77b13f4c27968d3bd019f7f838d8b2.json`;
+- validator: `1.0.2`;
+- result: **PASS**;
+- SDK: `10.0.404`;
+- Core target: `net10.0`;
+- version progression: `3.0.2 -> 3.0.3`;
+- restore/build: PASS, 0 warnings, 0 errors;
+- full MM3 CI gate: PASS;
+- Windows legacy interop and Windows native DPI ABI acceptance: PASS.
+
+The result explicitly retains
+`HOST03_PHYSICAL_MIXED_DPI_NOT_VERIFIED`; no physical mixed-DPI owner PASS is
+inferred.
+
+The 3.0.3 checkpoint preserves default standalone MM3 behavior and closes the
+remaining FF4 compatibility-mode diagnostic cascade: disabled next-stage
+fallback built-ins no longer leak their standalone return types into secondary
+static type diagnostics, while provider function type precedence remains
+unchanged.
+
+This exact SHA is now the frozen MiniMacro3 baseline for FastFingers4 F3.
+Further MM3 executable changes require a newly proven migration blocker, a new
+major-3 version and a new exact-SHA Local Validator PASS.
+
