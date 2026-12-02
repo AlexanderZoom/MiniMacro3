@@ -79,8 +79,10 @@ Windows restart acceptance exposed a validator-package configuration defect: bot
 
 Corrected package: `FF4-MM3-LocalValidator-1.0.1.zip`.
 
-Package SHA-256: `a78b48e9965fcba719b29e1488647f1e3e964d248b65a00e9dcb19bacc850cc0`.
+Package SHA-256: `d153c8b39bda2bd5a3e9c365de047044582d5f262d84d34731eb3b8150e1b7c6`.
 
 Changes are intentionally limited to validator infrastructure: both config templates now use `watchdog_stale_seconds=6000`, and `SmokeTest.ps1` rejects any future config violating the timeout margin. No FF4/MM3 product code is changed.
 
 Windows runtime acceptance remains pending until both restarted watchdog stacks stay alive and LocalValidator processes are observed after applying the corrected config.
+
+The same 1.0.1 package also changes only validator autostart arguments to include `-WindowStyle Hidden`, removing the visible watchdog consoles seen during restart acceptance.
