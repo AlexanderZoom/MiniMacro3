@@ -1,0 +1,35 @@
+name: MiniMacro2 Windows native DPI ABI (not HOST-03 field acceptance)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/MiniMacro2.DpiAcceptance/**'
+      - '.github/workflows/windows-dpi-native.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native-windows-abi:
+    runs-on: windows-2022
+    timeout-minutes: 12
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Exercise real Win32 monitor and physical cursor APIs using mock callbacks
+        shell: pwsh
+        run: |
+          # Native failures and absence of a usable Windows desktop are fail-closed.
+          # This run can never mark dual physical mixed-DPI HOST-03 accepted.
+          dotnet run --project tools/MiniMacro2.DpiAcceptance/MiniMacro2.DpiAcceptance.csproj -c Release -- ci-native
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
