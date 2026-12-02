@@ -1,6 +1,6 @@
 # MiniMacro3 migration progress
 
-Status: PREPARATION / MM3 BASELINE IMPORT ACCEPTED / VALIDATOR 1.0.2 WINDOWS/E2E ACCEPTED
+Status: M1 / .NET 10 MIGRATION CANDIDATE / VALIDATOR 1.0.2 WINDOWS/E2E ACCEPTED / PRODUCT-GATE PENDING
 
 Frozen source:
 `AlexanderZoom/MiniMacro2@0c45eed25d8a2b7d605f6c97af42f478c5e4037d`
@@ -26,19 +26,16 @@ Completed:
 - baseline bootstrap now verifies exact source Git blob SHA and file mode.
 
 Not yet complete:
-- full byte-for-byte baseline import;
-- imported-file parity verification;
-- Windows SmokeTest / validator initialization;
-- first MM3 baseline validation;
-- target-framework migration.
+- exact-SHA MM3 product-gate validation for the .NET 10 migration candidate;
+- resolution of any compiler/runtime regressions demonstrated by that validation;
+- freeze of the accepted MiniMacro3 .NET 10 baseline for FastFingers4 integration.
 
 Next:
-1. import exact MiniMacro2 baseline into MiniMacro3 and verify byte/mode parity;
-2. in parallel with repository preparation, import the frozen FF3 baseline into the separate FastFingers4 repository so both new-generation starting points are fixed before migration;
-3. commit both baseline imports before any framework-migration edit;
-4. install MM3/FF4 validator instances on the Windows VM, run SmokeTest, and initialize result branches;
-5. establish MiniMacro3 version 3.0.0 and create the first exact-SHA MM3 validation request;
-6. begin MiniMacro3 target-framework migration first; FF4 code migration waits for accepted MM3 modern-.NET baseline.
+1. create a validator request for exact candidate SHA `4e4e30753dbcae6a622163286e6c21321c4e83d3`;
+2. read the saved MM3 validator result JSON for that exact SHA;
+3. if validation fails, change only demonstrated .NET 10 compatibility blockers and increment the executable version again;
+4. after exact-SHA PASS, freeze the accepted MiniMacro3 .NET 10 baseline for FastFingers4;
+5. only then begin FastFingers4 framework migration.
 
 
 ## Preparation note: Windows-safe baseline import
@@ -156,3 +153,23 @@ separate follow-up infrastructure work:
 
 These defects do not invalidate the accepted request/result execution path,
 but future validator package upgrades must not rely on manual process cleanup.
+
+
+## M1 .NET 10 migration candidate
+
+Candidate commit:
+
+`4e4e30753dbcae6a622163286e6c21321c4e83d3`
+
+This checkpoint starts from the accepted frozen MiniMacro3 baseline and changes only migration-required executable/build inputs:
+
+- package/product version: `3.0.0`; file version: `3.0.0.0`;
+- `global.json`: .NET 10 SDK generation (`10.0.100`, `latestFeature` roll-forward);
+- active runtime projects: `netstandard2.0` -> `net10.0`;
+- active executable tests/tools: .NET 8 -> `net10.0`, with Windows legacy interop on `net10.0-windows`;
+- CI SDK setup: .NET 8 -> .NET 10;
+- the .NET Framework 4.8 consumer fixture remains preserved as historical reference evidence and no longer constrains the active MiniMacro3 runtime target.
+
+No MiniMacro language semantics, public commands/signatures, namespaces, assembly names, runtime source logic, or legacy fixture source were changed.
+
+Acceptance is pending a saved local-validator result for the exact candidate SHA. Commit creation and request creation are not PASS.
