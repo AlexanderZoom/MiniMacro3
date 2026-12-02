@@ -250,3 +250,70 @@ The validator explicitly did not claim physical mixed-DPI owner evidence; that p
 No production runtime C# source was changed by the .NET 10 migration checkpoint. The accepted diff from the pre-migration preparation head is limited to target frameworks, SDK/version/build wiring, migration harness compatibility, and the package-version test expectation.
 
 This exact SHA is now the frozen MiniMacro3 baseline to integrate into FastFingers4. Further MM3 changes require a new executable checkpoint, version increment where applicable, and a new exact-SHA Local Validator PASS.
+
+## F3 FF4 next-stage builtin compatibility checkpoint 3.0.2
+
+FastFingers4 F2 host-runtime validation reached the first bundled-plugin
+migration blocker after all earlier host/editor regressions through
+MacroEditorIntelligence passed. The controlling FF4 specification requires F3
+MiniMacro3 integration before F4 plugin migration.
+
+A direct parity audit established a genuine F3 surface incompatibility between
+the frozen FF4 embedded MiniMacro2 snapshot and the accepted standalone MM3
+baseline: standalone MM3 exposes seven next-stage fallback built-ins which the
+embedded FF4 engine did not expose:
+
+- `type_of`;
+- `bit_and`;
+- `bit_or`;
+- `bit_xor`;
+- `bit_not`;
+- `bit_shift_left`;
+- `bit_shift_right`.
+
+The broader `IsExtensionBuiltin` set must not be disabled because FF4 already
+used the older extension functions such as math/string/regex/time helpers.
+
+Executable compatibility checkpoint:
+
+`3bef096ef84e87a883a00bd9ebed81e853818a0d`
+
+Version:
+
+- `VersionPrefix = 3.0.2`;
+- `PackageVersion = 3.0.2`;
+- `FileVersion = 3.0.2.0`;
+- stable `AssemblyVersion = 1.0.0.0` remains unchanged.
+
+The change is deliberately opt-in and compile-time only:
+
+- `new MacroCompiler()` preserves the accepted MM3 behavior and continues to
+  admit all next-stage built-ins;
+- `new MacroCompiler(allowNextStageBuiltins: false)` suppresses only the
+  seven standalone next-stage fallback built-ins during semantic admission;
+- older extension built-ins remain admitted;
+- a provider function with the same name (for example provider-owned
+  `type_of`) still has catalog precedence and remains valid;
+- runtime builtin implementation is unchanged.
+
+Targeted smoke coverage verifies that compatibility mode:
+
+- reports `MM2-E-UNKNOWN-FUNCTION` for the seven next-stage names in
+  expression position;
+- preserves legacy unknown-action and unknown-macro classification for
+  `type_of` used as an action or `run` target;
+- keeps the pre-existing `floor()` extension builtin available;
+- keeps provider-owned `type_of` compilable and dispatches to the provider.
+
+Existing default next-stage tests remain unchanged and continue to protect the
+accepted standalone behavior, including execution, edge semantics, provider
+shadowing and editor metadata.
+
+This is a narrowly scoped F3 migration compatibility API. It does not change
+the default MiniMacro language, runtime dispatch, provider contracts or
+existing command signatures.
+
+Acceptance requires a saved Local Validator result for exact SHA
+`3bef096ef84e87a883a00bd9ebed81e853818a0d`. Commit creation and GitHub
+workflow status are not PASS.
+
