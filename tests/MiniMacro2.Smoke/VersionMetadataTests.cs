@@ -8,7 +8,7 @@ using MiniMacro2.Storage;
 
 internal static class VersionMetadataTests
 {
-    private const string PackageVersion = "3.0.0";
+    private const string PackageVersion = "3.0.1";
     private const string StableAssemblyVersion = "1.0.0.0";
 
     internal static Task RunAsync(Func<string, Func<Task>, Task> check)

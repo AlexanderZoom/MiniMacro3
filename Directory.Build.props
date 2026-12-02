@@ -1,11 +1,11 @@
 <Project>
   <PropertyGroup>
     <!-- Package/file version for the next-stage compatible feature release. -->
-    <VersionPrefix>3.0.0</VersionPrefix>
-    <PackageVersion>3.0.0</PackageVersion>
+    <VersionPrefix>3.0.1</VersionPrefix>
+    <PackageVersion>3.0.1</PackageVersion>
 
     <!-- Keep CLR assembly binding stable for existing .NET Framework 4.8 hosts. -->
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
-    <FileVersion>3.0.0.0</FileVersion>
+    <FileVersion>3.0.1.0</FileVersion>
   </PropertyGroup>
 </Project>
