@@ -33,9 +33,9 @@ Not yet complete:
 - target-framework migration.
 
 Next:
-1. install MM3 validator instance on the Windows VM and run SmokeTest;
-2. import exact MiniMacro2 baseline and verify byte/mode parity;
-3. commit the baseline import;
-4. establish MiniMacro3 version 3.0.0 and initialize validator/results branch;
-5. create the first exact-SHA MM3 validation request;
-6. begin target-framework migration only after baseline is controlled.
+1. import exact MiniMacro2 baseline into MiniMacro3 and verify byte/mode parity;
+2. in parallel with repository preparation, import the frozen FF3 baseline into the separate FastFingers4 repository so both new-generation starting points are fixed before migration;
+3. commit both baseline imports before any framework-migration edit;
+4. install MM3/FF4 validator instances on the Windows VM, run SmokeTest, and initialize result branches;
+5. establish MiniMacro3 version 3.0.0 and create the first exact-SHA MM3 validation request;
+6. begin MiniMacro3 target-framework migration first; FF4 code migration waits for accepted MM3 modern-.NET baseline.
