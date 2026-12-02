@@ -71,7 +71,7 @@ try {
         if ($LASTEXITCODE -ne 0 -or $targetBlob -cne $entry.Blob) {
             throw "BYTE PARITY FAILED: $($entry.Path) source=$($entry.Blob) target=$targetBlob"
         }
-        git update-index --add --cacheinfo ("{0},{1},{2}" -f $entry.Mode, $entry.Blob, $entry.Path)
+        git update-index --add --cacheinfo $entry.Mode $entry.Blob $entry.Path
         if ($LASTEXITCODE -ne 0) { throw "Unable to stage exact source mode/blob: $($entry.Path)" }
     }
 
