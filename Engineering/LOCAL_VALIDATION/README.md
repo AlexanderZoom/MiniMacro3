@@ -80,4 +80,4 @@ The watchdog may run hidden; these files are the supported human-readable status
 - `SmokeTest.ps1` checks this invariant;
 - Scheduled Task watchdog startup uses `-WindowStyle Hidden`.
 
-Package 1.0.2 has passed package/static/hash checks in the preparation environment. Real Windows runtime acceptance for 1.0.2 is still pending and must not be inferred until the owner VM runs the updated package.
+Package 1.0.2 has passed package/static/hash checks and Windows VM runtime/E2E acceptance. The normal request -> exact-SHA check -> result-publication path was exercised for both FF4 and MM3. The first product-gate requests correctly returned FAIL on the still-frozen legacy major versions (FF4 3.0.0.222; MM3 1.2.0); those failures confirm version enforcement and do not represent validator infrastructure failure.
