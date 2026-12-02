@@ -1,6 +1,6 @@
 # MiniMacro3 migration progress
 
-Status: PREPARATION / VALIDATOR PACKAGE PREPARED / BASELINE IMPORT NOT YET COMPLETE
+Status: PREPARATION / MM3 BASELINE IMPORT ACCEPTED / VALIDATOR WINDOWS ACCEPTANCE PENDING
 
 Frozen source:
 `AlexanderZoom/MiniMacro2@0c45eed25d8a2b7d605f6c97af42f478c5e4037d`
@@ -48,3 +48,26 @@ The MiniMacro3 bootstrap was hardened in commit `d51d6d90fc348d4fc5f0c0f4c0b6cbb
 It now verifies/stages exact frozen MiniMacro2 Git blob SHA + file mode in the Git index rather than relying on re-hashed Windows working-tree bytes. This avoids false parity failures caused by line-ending materialization.
 
 The owner VM log showed the full MiniMacro2 source set staged, but the commit initially failed only because Git author identity was not configured. The MiniMacro3 baseline is not accepted until the successful commit is pushed and GitHub state is verified.
+
+
+## Accepted MiniMacro3 frozen baseline
+
+Accepted MiniMacro3 baseline commit:
+
+`5d838451bc2c74d93523717def4f0b7192a7f372`
+
+Source:
+
+`AlexanderZoom/MiniMacro2@0c45eed25d8a2b7d605f6c97af42f478c5e4037d`
+
+Acceptance evidence:
+
+- GitHub-side independent comparison covered all 481 frozen MiniMacro2 source blobs;
+- all 481 legacy paths are present in MiniMacro3;
+- blob SHA mismatches: 0;
+- file-mode mismatches: 0;
+- MiniMacro3 tree contains 487 blobs total;
+- exactly 6 additional files are migration-control documents/scripts;
+- owner VM reported clean working tree after push.
+
+MiniMacro3 framework migration must use `5d838451bc2c74d93523717def4f0b7192a7f372` as its accepted imported legacy starting point, with later preparation-document commits allowed on top.
