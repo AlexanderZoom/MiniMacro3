@@ -83,6 +83,49 @@ internal static class NextStageLanguageTests
                 host.Trace.SequenceEqual(new[] { "LOG:shadow" }), "provider shadow precedence");
         });
 
+        await check("FF4 compatibility mode hides only next-stage fallback builtins", async () =>
+        {
+            var registry = new CommandRegistry();
+            var compiler = new MacroCompiler(allowNextStageBuiltins: false);
+            foreach (string expression in new[] {
+                "type_of(1)", "bit_and(1, 1)", "bit_or(1, 1)", "bit_xor(1, 1)",
+                "bit_not(1)", "bit_shift_left(1, 1)", "bit_shift_right(1, 1)"
+            })
+            {
+                var compiled = compiler.Compile("log " + expression + "\n", registry);
+                Assert(!compiled.Success && compiled.Diagnostics.Any(
+                    d => d.Code == "MM2-E-UNKNOWN-FUNCTION"),
+                    "compatibility expression must stay unknown: " + expression);
+            }
+
+            var action = compiler.Compile("type_of 1\n", registry);
+            Assert(!action.Success && action.Diagnostics.Any(
+                d => d.Code == "MM2-E-UNKNOWN-COMMAND"),
+                "compatibility action classification");
+
+            var run = compiler.Compile("run type_of(1)\n", registry);
+            Assert(!run.Success && run.Diagnostics.Any(
+                d => d.Code == "MM2-E-UNKNOWN-MACRO"),
+                "compatibility run classification");
+
+            var existingExtension = compiler.Compile("log text(floor(1.5))\n", registry);
+            Assert(existingExtension.Success && existingExtension.Program != null,
+                "pre-existing extension builtin remains available");
+
+            registry.Register(new CommandDescriptor("test.compat", "1", "type", "type_of",
+                CommandKind.Function, 1, 1, "", (args, token) =>
+                    Task.FromResult(MacroValue.From("provider")),
+                resultKind: MacroValueKind.String, hasEffects: false));
+            var provider = compiler.Compile("log type_of(1)\n", registry);
+            Assert(provider.Success && provider.Program != null,
+                "provider function keeps precedence in compatibility mode");
+            var host = new RecordingHost();
+            var providerRun = await new MacroRuntime().RunAsync(provider.Program!, registry, host);
+            Assert(providerRun.Status == MacroRunStatus.Completed &&
+                host.Trace.SequenceEqual(new[] { "LOG:provider" }),
+                "compatibility provider dispatch");
+        });
+
         await check("next-stage core metadata exposes arguments returns and errors", () =>
         {
             foreach (string name in new[] {

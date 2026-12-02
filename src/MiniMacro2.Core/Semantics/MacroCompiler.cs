@@ -9,6 +9,19 @@ namespace MiniMacro2.Core.Semantics
 {
     public sealed class MacroCompiler
     {
+        private readonly bool _allowNextStageBuiltins;
+
+        public MacroCompiler() : this(true) { }
+
+        /// <summary>
+        /// Create a compiler with optional admission of the standalone next-stage
+        /// fallback built-ins. The default constructor preserves current behavior.
+        /// </summary>
+        public MacroCompiler(bool allowNextStageBuiltins)
+        {
+            _allowNextStageBuiltins = allowNextStageBuiltins;
+        }
+
         /// <summary>Compile source bytes as strict UTF-8; optional leading BOM is supported.</summary>
         public CompilationResult CompileUtf8(byte[] sourceUtf8, CommandRegistry registry, string file = "<memory>")
         {
@@ -69,7 +82,7 @@ namespace MiniMacro2.Core.Semantics
             diagnostics.AddRange(parsed.Diagnostics);
             var catalog = registry.Snapshot();
             if (diagnostics.Count == 0)
-                diagnostics.AddRange(new SemanticChecker(catalog).Check(parsed.Document));
+                diagnostics.AddRange(new SemanticChecker(catalog, _allowNextStageBuiltins).Check(parsed.Document));
             return new CompilationResult(diagnostics.Count == 0 ? new CompiledProgram(parsed.Document, catalog) : null,
                 diagnostics.ToArray());
         }

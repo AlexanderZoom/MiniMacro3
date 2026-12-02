@@ -12,6 +12,7 @@ namespace MiniMacro2.Core.Semantics
         private readonly List<Diagnostic> _errors = new List<Diagnostic>();
         private readonly CommandCatalog _catalog;
         private readonly ExpressionTypeInference _types;
+        private readonly bool _allowNextStageBuiltins;
         private readonly Dictionary<string, NamedBlock> _named = new Dictionary<string, NamedBlock>(StringComparer.Ordinal);
         private readonly HashSet<string> _functions = new HashSet<string>(StringComparer.Ordinal)
         { "text", "number", "abs", "min", "max", "round", "length", "lower", "upper", "trim", "contains", "random", "waituntil",
@@ -22,10 +23,11 @@ namespace MiniMacro2.Core.Semantics
         { "macro", "proc", "local", "run", "return", "if", "else", "while", "repeat", "for", "in",
           "break", "continue", "true", "false",
           "and", "or", "not", "wait", "waituntil", "log" };
-        internal SemanticChecker(CommandCatalog catalog)
+        internal SemanticChecker(CommandCatalog catalog, bool allowNextStageBuiltins)
         {
             _catalog = catalog;
             _types = new ExpressionTypeInference(catalog);
+            _allowNextStageBuiltins = allowNextStageBuiltins;
         }
         internal IReadOnlyList<Diagnostic> Check(ScriptDocument document)
         {
@@ -180,7 +182,7 @@ namespace MiniMacro2.Core.Semantics
                     else
                         CheckCommandSignature(a.Span, a.Arguments, cmd, variables);
                 }
-                else if (_functions.Contains(a.Name) || BuiltinFunctions.IsExtensionBuiltin(a.Name))
+                else if (_functions.Contains(a.Name) || IsAvailableExtensionBuiltin(a.Name))
                     Add(a.Span, "MM2-E-CALL-KIND",
                         "Function '" + a.Name +
                         "' returns a value and cannot be used as an action; " +
@@ -210,7 +212,7 @@ namespace MiniMacro2.Core.Semantics
                     CheckArity(r.Span, r.Call.Arguments.Count,
                         target.Parameters.Count(p => p.DefaultValue == null), target.Parameters.Count);
                 else if (_functions.Contains(r.Call.Name) ||
-                    BuiltinFunctions.IsExtensionBuiltin(r.Call.Name) ||
+                    IsAvailableExtensionBuiltin(r.Call.Name) ||
                     _catalog.TryGet(r.Call.Name, out _))
                     Add(r.Span, "MM2-E-CALL-KIND",
                         "run requires a macro/procedure; '" + r.Call.Name +
@@ -361,7 +363,7 @@ namespace MiniMacro2.Core.Semantics
             }
             else if (expression is CallExpression call)
             {
-                bool extensionBuiltin = BuiltinFunctions.IsExtensionBuiltin(call.Name)
+                bool extensionBuiltin = IsAvailableExtensionBuiltin(call.Name)
                     && (!_catalog.TryGet(call.Name, out var extensionCommand)
                         || extensionCommand.Kind != CommandKind.Function);
                 bool selectedBuiltin = false;
@@ -537,6 +539,27 @@ namespace MiniMacro2.Core.Semantics
                         command.ArgumentTypes[i] + ", got " + actual.Value);
             }
         }
+        private bool IsAvailableExtensionBuiltin(string name)
+            => BuiltinFunctions.IsExtensionBuiltin(name)
+                && (_allowNextStageBuiltins || !IsNextStageBuiltin(name));
+
+        private static bool IsNextStageBuiltin(string name)
+        {
+            switch (name)
+            {
+                case "type_of":
+                case "bit_and":
+                case "bit_or":
+                case "bit_xor":
+                case "bit_not":
+                case "bit_shift_left":
+                case "bit_shift_right":
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
         private bool IsUnavailableLocalName(string name)
             => _reserved.Contains(name) || _functions.Contains(name) || _named.ContainsKey(name)
                 || _catalog.TryGet(name, out _);
