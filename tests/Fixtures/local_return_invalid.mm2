@@ -1,0 +1,9 @@
+# A local variable's provable return kind must reject an invalid condition.
+log "SHOULD-NOT-RUN-LOCAL-RETURN"
+if Answer() {
+    log "SHOULD-NOT-RUN-SECOND"
+}
+proc Answer() {
+    local result = 42
+    return result
+}

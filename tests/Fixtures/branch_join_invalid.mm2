@@ -1,0 +1,11 @@
+# Static branch join must reject a known invalid condition before any host effect.
+log "SHOULD-NOT-RUN"
+local state = true
+if true {
+    state = 10
+} else {
+    state = 20
+}
+if state {
+    log "SHOULD-NOT-RUN"
+}

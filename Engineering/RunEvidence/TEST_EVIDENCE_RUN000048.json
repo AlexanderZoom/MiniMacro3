@@ -1,0 +1,33 @@
+{
+  "run": 48,
+  "timestamp_utc": "2026-10-15T04:34:22.217363+00:00",
+  "previous_verified_local_head": "d27c0301019e130c6b4328e03189098bbd123de7",
+  "github_main_sha": "85084c99dd2ace28e437eacc6e1e8b827d981eca",
+  "github_main_ci_run_id": 38664621053,
+  "github_main_ci_conclusion": "failure",
+  "github_main_ci_smoke_passed": 654,
+  "github_main_ci_smoke_failed": 5,
+  "acceptance_done_historical": 9,
+  "acceptance_total": 76,
+  "new_done": 0,
+  "project_complete": false,
+  "account_included_minutes_remaining": "UNKNOWN",
+  "minimacro2_billable_usage": "UNKNOWN",
+  "smoke_positive_negative_scenarios_authored": 10,
+  "coreconsumer_e2e_groups_authored": 1,
+  "features": [
+    "Concurrent registry admission bounded and counted",
+    "Maintenance cancellation and quota reset negative scenarios",
+    "Public named execution options with downward-only limits and frozen entry arguments",
+    "Independent CoreConsumer capability"
+  ],
+  "native_attempt_command": "bash scripts/ci-dotnet.sh",
+  "native_attempt_exit_code": 127,
+  "native_attempt_reason": "dotnet: command not found",
+  "smoke_new_head": "NOT_EXECUTED",
+  "positive_negative_e2e_new_head": "NOT_EXECUTED",
+  "coreconsumer_new_head": "NOT_EXECUTED",
+  "cli_new_head": "NOT_EXECUTED",
+  "previous_ci_not_evidence_for_new_head": true,
+  "code_behavior_claim": "SOURCE_AUTHORED_NOT_EXECUTED"
+}

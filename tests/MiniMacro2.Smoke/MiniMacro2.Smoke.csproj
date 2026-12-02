@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><OutputType>Exe</OutputType><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../src/MiniMacro2.Core/MiniMacro2.Core.csproj"/><ProjectReference Include="../../src/MiniMacro2.Automation/MiniMacro2.Automation.csproj"/><ProjectReference Include="../../src/MiniMacro2.Storage/MiniMacro2.Storage.csproj"/><ProjectReference Include="../../src/MiniMacro2.Coordination/MiniMacro2.Coordination.csproj"/><ProjectReference Include="../../src/MiniMacro2.Compatibility/MiniMacro2.Compatibility.csproj"/></ItemGroup>
+  <ItemGroup>
+    <Content Include="../../examples/**/*.mm2" Link="Examples/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../Fixtures/*.mm2" Link="Fixtures/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../src/MiniMacro2.Core/**/*.cs" Link="CompilerSources/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../docs/DIAGNOSTIC_REFERENCE.md" Link="DiagnosticReference/DIAGNOSTIC_REFERENCE.md" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

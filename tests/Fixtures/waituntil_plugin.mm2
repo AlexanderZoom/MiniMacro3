@@ -1,0 +1,3 @@
+if waituntil(ready(), 2s, 100ms) {
+    log "yes"
+}

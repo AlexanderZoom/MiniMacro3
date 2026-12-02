@@ -1,0 +1,2 @@
+# Chained comparisons must not silently compare a bool to another value.
+local result = 1 < 2 < 3

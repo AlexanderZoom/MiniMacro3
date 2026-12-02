@@ -1,0 +1,5 @@
+proc NoValue() {
+    log "UNREACHABLE-IN-COMPILE-ERROR"
+}
+log "SHOULD-NOT-RUN"
+local result = NoValue()

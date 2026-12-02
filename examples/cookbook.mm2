@@ -1,0 +1,18 @@
+# Screen and input cookbook: the application must register Automation commands.
+local attempts = 0
+repeat 2 {
+    attempts = attempts + 1
+}
+if window_active("Editor") {
+    key "F1"
+    move -10, 20
+    click 10, 20
+    sr_execute "Ready", "start"
+    log sr_result("Ready", "Main", "read")
+    log pixel(1, 2)
+    log ocr("Status")
+}
+if not rule("Ready") {
+    log "rule-off"
+}
+log text(attempts)

@@ -1,0 +1,267 @@
+{
+  "timestamp_utc": "2026-11-27T18:59:00Z",
+  "stage": "NEXT_STAGE_COMPLETE",
+  "candidate_source_sha": "4a2ce4eaf5d2af1e0f4371872843cba0ebfedda7",
+  "package_version_candidate": "1.2.0",
+  "assembly_version": "1.0.0.0",
+  "engine_marker": "2",
+  "implementation": {
+    "metadata": "PASS_LOCAL_ATTEMPT7",
+    "type_and_bitwise": "PASS_LOCAL_ATTEMPT7",
+    "shared_snapshot_wait": "PASS_LOCAL_ATTEMPT7",
+    "coordination": "PASS_LOCAL_ATTEMPT7",
+    "storage_v2": "PASS_LOCAL_ATTEMPT7",
+    "opaque_handle_contract": "PASS_DOCS_AND_LOCAL_ATTEMPT7",
+    "docs": "PASS_LOCAL_ATTEMPT7_DOC_AUDIT",
+    "net48_consumer": "PASS_LOCAL_ATTEMPT7_NET48_WINDOWS_ACCEPTANCE"
+  },
+  "source_review": {
+    "parser_changed": false,
+    "lexer_changed": false,
+    "ast_changed": false,
+    "largest_touched_production_file_lines": 668,
+    "hard_limit": 800
+  },
+  "linux_attempts": [
+    {
+      "sha": "36a3e68cb382ae4245672a0e8146326be821dbb9",
+      "run_id": 46033313577,
+      "result": "FAILURE_BEFORE_STEPS"
+    },
+    {
+      "sha": "3213e67c1451d6ffd2cf41586ceefd6dbb6d6b6f",
+      "run_id": 46033625374,
+      "result": "FAILURE_BEFORE_STEPS"
+    },
+    {
+      "sha": "dde109e0f42f1bd64d3ea2524241764da825a88f",
+      "run_id": 46033764393,
+      "job_id": 140623862761,
+      "result": "FAILURE_BEFORE_STEPS",
+      "steps": null,
+      "logs_url": null
+    }
+  ],
+  "windows_net48_attempts": [
+    {
+      "sha": "36a3e68cb382ae4245672a0e8146326be821dbb9",
+      "run_id": 46033313610,
+      "result": "FAILURE_BEFORE_STEPS"
+    }
+  ],
+  "classification": "GitHub Actions execution infrastructure/account availability is unavailable to this agent. Exact root cause is UNKNOWN; no compile/test step ran.",
+  "account_included_minutes_remaining": "UNKNOWN",
+  "minimacro2_billable_usage": "UNKNOWN",
+  "last_native_verified_baseline": {
+    "sha": "a3bcace07f512b37c98f3fc983022c577a91cdf4",
+    "package": "1.1.0",
+    "linux_run_id": 45958252939,
+    "smoke_passed": 1435,
+    "smoke_failed": 0,
+    "windows_net48_run_id": 45958253013
+  },
+  "completion_claim": true,
+  "note": "70df1dc is one status/docs-only commit after 8657ce; compare shows no production/test-code difference. It is the exact SHA requested for local full-gate validation.",
+  "local_validation": {
+    "task_id": "MM2-NEXT-VERIFY-001",
+    "attempt": 1,
+    "status": "FAIL_INFRASTRUCTURE_PRE_PRODUCT",
+    "results_branch": "mm2-validation-results",
+    "result_path": "validation/results/MM2-NEXT-VERIFY-001-1-70df1dc51e47d2f98c38f1dac66ff68e177fe556.json",
+    "validated_commit": "70df1dc51e47d2f98c38f1dac66ff68e177fe556",
+    "failed_check": "mm2-max-gate",
+    "exit_code": 1,
+    "duration_ms": 1354,
+    "cause": "WindowsApps python.exe Store alias returned 9009 during preflight",
+    "product_steps_executed": false,
+    "conclusion": "No MiniMacro2 regression inference is permitted from this result."
+  },
+  "local_validator_fix": {
+    "scope": "local validator helper only",
+    "target_file": "Invoke-MiniMacro2Gate.ps1",
+    "revision": "portable-python-v4",
+    "change": "For canonical Git-Bash CI, create python3.exe beside portable python.exe and prepend the portable Python directory to PATH instead of relying on python3.cmd.",
+    "helper_sha256": "91f3a27a018b95b7947dfe61e5caf21559d75e2c06fb07ecc0eb1fa4260b38b3",
+    "zip_sha256": "84b6b08eb1e6a2a0f05dcf6ae4fe124d4ea6a883070db513c54c5080a0759e80",
+    "status": "PREPARED_REQUIRES_OWNER_LOCAL_REPLACEMENT"
+  },
+  "local_validation_attempt_2": {
+    "task_id": "MM2-NEXT-VERIFY-002",
+    "attempt": 2,
+    "status": "FAIL_INFRASTRUCTURE_PRE_BUILD",
+    "validated_commit": "70df1dc51e47d2f98c38f1dac66ff68e177fe556",
+    "result_path": "validation/results/MM2-NEXT-VERIFY-002-2-70df1dc51e47d2f98c38f1dac66ff68e177fe556.json",
+    "duration_ms": 32848,
+    "passed": [
+      "MM2_PREFLIGHT_PASS",
+      "STATIC_AUDIT source_files=139 max_lines=786 acceptance=76 issues=0",
+      "DOC_AUDIT shipped_codes=111 documented_rows=111 keywords=20 examples=6 issues=0",
+      "HEADLESS_AUDIT source_files=139 negative_controls=8 issues=0",
+      "QUALITY_POLICY_AUDIT projects=11 negative_controls=9 issues=0",
+      "LEGACY_TRACE_SELF_TEST_PASS"
+    ],
+    "failure": "ModuleNotFoundError: No module named 'verify_owner_evidence'",
+    "classification": "validator portable-Python path isolation; no restore/build/smoke/net48 step executed",
+    "product_failure": false
+  },
+  "local_validation_attempt_3": {
+    "task_id": "MM2-NEXT-VERIFY-003",
+    "attempt": 3,
+    "status": "FAIL_INFRASTRUCTURE_PREFLIGHT_SELFTEST",
+    "validated_commit": "70df1dc51e47d2f98c38f1dac66ff68e177fe556",
+    "result_path": "validation/results/MM2-NEXT-VERIFY-003-3-70df1dc51e47d2f98c38f1dac66ff68e177fe556.json",
+    "duration_ms": 1485,
+    "observed": [
+      "git version 2.56.0.windows.4",
+      "dotnet 8.0.426",
+      "Python 3.12.10",
+      "portable sitecustomize loaded far enough for cwd sys.path assertion"
+    ],
+    "failure": "NameError: name 'tools' is not defined",
+    "classification": "validator preflight quoting bug; no MiniMacro2 static/build/smoke/net48 step executed",
+    "product_failure": false
+  },
+  "local_validation_attempt_4": {
+    "task_id": "MM2-NEXT-VERIFY-004",
+    "attempt": 4,
+    "status": "FAIL_PRODUCT_FORMAT_WHITESPACE",
+    "validated_commit": "70df1dc51e47d2f98c38f1dac66ff68e177fe556",
+    "result_path": "validation/results/MM2-NEXT-VERIFY-004-4-70df1dc51e47d2f98c38f1dac66ff68e177fe556.json",
+    "observed_passes": {
+      "static": "PASS source_files=139 max_lines=786 acceptance=76 issues=0",
+      "documentation": "PASS shipped_codes=111 documented_rows=111 issues=0",
+      "headless": "PASS source_files=139 negative_controls=8 issues=0",
+      "quality_policy": "PASS projects=11 negative_controls=9 issues=0",
+      "owner_evidence_tests": "PASS 36 tests",
+      "restore": "PASS",
+      "build": "PASS 0 errors 0 warnings",
+      "smoke": "PASS 1471 passed 0 failed",
+      "coreconsumer": "PASS",
+      "cli": "PASS",
+      "native_quality_build": "PASS 0 errors 0 warnings"
+    },
+    "failure": "dotnet format whitespace --verify-no-changes reported only case/return formatting in three newly added metadata files",
+    "classification": "real product quality-gate failure; behavior/build/runtime tests passed before the formatting gate"
+  },
+  "whitespace_fix": {
+    "source_candidate_sha": "03e91ed1667429b2a7c8a27a6deda66892d61a23",
+    "parent_sha": "db7cb0963a75e6c4233045767c0918fe2a03f6ff",
+    "files": [
+      "src/MiniMacro2.Core/Hosting/SharedDataEditorMetadata.cs",
+      "src/MiniMacro2.Storage/StorageEditorMetadata.cs",
+      "src/MiniMacro2.Coordination/CoordinationEditorMetadata.cs"
+    ],
+    "change": "Whitespace-only: formatter-requested line break between case label and return for multi-line metadata expressions.",
+    "logic_or_api_changed": false,
+    "status": "PENDING_NATIVE_RETEST"
+  },
+  "local_validation_attempt_5": {
+    "task_id": "MM2-NEXT-VERIFY-005",
+    "attempt": 5,
+    "status": "FAIL_INFRASTRUCTURE_AFTER_ALL_DIRECT_PRODUCT_GATES",
+    "validated_commit": "03e91ed1667429b2a7c8a27a6deda66892d61a23",
+    "result_path": "validation/results/MM2-NEXT-VERIFY-005-5-03e91ed1667429b2a7c8a27a6deda66892d61a23.json",
+    "observed_passes": {
+      "static": "PASS source_files=139 max_lines=786 acceptance=76 issues=0",
+      "documentation": "PASS shipped_codes=111 documented_rows=111 issues=0",
+      "headless": "PASS source_files=139 negative_controls=8 issues=0",
+      "quality_policy": "PASS projects=11 negative_controls=9 issues=0",
+      "owner_evidence_tests": "PASS 36 tests",
+      "restore": "PASS",
+      "build": "PASS 0 errors 0 warnings",
+      "smoke": "PASS 1471 passed 0 failed",
+      "coreconsumer": "PASS",
+      "cli": "PASS",
+      "native_quality": "PASS build+whitespace+analyzers",
+      "net48": "PASS NET48_CONSUMER_PASS + NET48_WINDOWS_ACCEPTANCE_PASS"
+    },
+    "failure": "canonical scripts/ci-dotnet.sh could not invoke python3 because Git Bash ignored python3.cmd shim and fell through to Windows Store alias",
+    "classification": "validator infrastructure only; all direct product/runtime/quality/net48 gates passed"
+  },
+  "local_validation_attempt_6": {
+    "task_id": "MM2-NEXT-VERIFY-006",
+    "attempt": 6,
+    "status": "FAIL_CANONICAL_BASH_WINDOWS_PATH_MISMATCH",
+    "validated_commit": "03e91ed1667429b2a7c8a27a6deda66892d61a23",
+    "result_path": "validation/results/MM2-NEXT-VERIFY-006-6-03e91ed1667429b2a7c8a27a6deda66892d61a23.json",
+    "direct_product_gates": "PASS",
+    "net48": "PASS NET48_WINDOWS_ACCEPTANCE_PASS",
+    "canonical_bash_progress": "Reached CLI UTF-8 precise source-location assertion after successful canonical static/restore/build/Smoke/CoreConsumer/CLI",
+    "failure": "Expected path used MSYS form; actual .NET diagnostic used Windows C:/ path",
+    "classification": "CI portability assertion bug, not product/runtime failure"
+  },
+  "canonical_bash_path_fix": {
+    "source_candidate_sha": "4a2ce4eaf5d2af1e0f4371872843cba0ebfedda7",
+    "file": "scripts/ci-dotnet.sh",
+    "change": "Normalize temp diagnostic source path with cygpath -m when available; Linux behavior unchanged.",
+    "additions": 5,
+    "deletions": 1,
+    "logic_or_product_api_changed": false,
+    "status": "PENDING_LOCAL_RETEST"
+  },
+  "linux_local_attempt": {
+    "status": "UNAVAILABLE",
+    "reason": "Current execution container cannot resolve github.com, so exact source checkout cannot be obtained for a genuine local Linux run.",
+    "github_actions": "Previously unavailable before steps",
+    "conclusion": "Do not claim new-stage Linux PASS from Git Bash on Windows."
+  },
+  "local_validation_attempt_7": {
+    "task_id": "MM2-NEXT-VERIFY-007",
+    "attempt": 7,
+    "status": "PASS",
+    "validated_commit": "4a2ce4eaf5d2af1e0f4371872843cba0ebfedda7",
+    "started_utc": "2026-11-27T18:01:15.8523984Z",
+    "finished_utc": "2026-11-27T18:04:21.6552830Z",
+    "duration_ms": 181559,
+    "result_path": "validation/results/MM2-NEXT-VERIFY-007-7-4a2ce4eaf5d2af1e0f4371872843cba0ebfedda7.json",
+    "build": "PASS 0 errors 0 warnings",
+    "smoke": "PASS 1471 passed 0 failed",
+    "coreconsumer": "PASS",
+    "cli": "PASS",
+    "native_quality": "PASS",
+    "net48": "PASS NET48_WINDOWS_ACCEPTANCE_PASS",
+    "canonical_bash": "PASS MM2_CANONICAL_BASH_CI_PASS",
+    "local_max_gate": "PASS MM2_LOCAL_VALIDATION_PASS mode=max",
+    "caveat": "Executed on Windows with Git Bash; not claimed as Linux-host evidence."
+  },
+  "final_linux_acceptance": {
+    "status": "BLOCKED_EXTERNAL_BEFORE_STEPS",
+    "run_id": 46047353175,
+    "job_id": 140669824449,
+    "run_url": "https://github.com/AlexanderZoom/MiniMacro2/actions/runs/46047353175",
+    "commit_sha": "4d7272d4b1f1c75220eb866d0f9ef7eafcbce815",
+    "source_product_sha": "4a2ce4eaf5d2af1e0f4371872843cba0ebfedda7",
+    "job_name": "Linux .NET 8 build and executable tests",
+    "conclusion": "failure",
+    "steps": [],
+    "logs": "UNAVAILABLE_404_BLOB_NOT_FOUND",
+    "product_steps_executed": false,
+    "root_cause": "UNKNOWN",
+    "account_included_minutes_remaining": "UNKNOWN",
+    "minimacro2_billable_usage": "UNKNOWN",
+    "policy_decision": "Do not rerun. P0 permits one justified final acceptance attempt; repeated identical infrastructure failures without changed conditions would waste shared quota."
+  },
+  "final_status": {
+    "implemented_tasks_done": 19,
+    "blocked_tasks": [],
+    "local_exact_source_pass": "MM2-NEXT-VERIFY-007 on 4a2ce4eaf5d2af1e0f4371872843cba0ebfedda7",
+    "smoke": "1471 passed, 0 failed",
+    "build": "0 errors, 0 warnings",
+    "coreconsumer": "PASS",
+    "cli": "PASS",
+    "native_quality": "PASS",
+    "net48": "NET48_WINDOWS_ACCEPTANCE_PASS",
+    "canonical_bash": "MM2_CANONICAL_BASH_CI_PASS",
+    "package_version": "1.2.0",
+    "assembly_version": "1.0.0.0",
+    "engine_marker": "2",
+    "real_linux": "OPTIONAL_NOT_RELEASE_BLOCKER_BY_OWNER_DECISION"
+  },
+  "owner_acceptance_override": {
+    "status": "APPROVED",
+    "decision": "Remove mandatory real-Linux-host acceptance from release criteria for this Windows-hosted MiniMacro2 stage.",
+    "reason": "Actual deployment target is a Windows application; exact source already passed Windows max-gate and direct .NET Framework 4.8 acceptance.",
+    "linux_status": "OPTIONAL_PORTABILITY_COVERAGE_NOT_RELEASE_BLOCKER",
+    "prior_hosted_run_46047353175": "Infrastructure failure before steps; retained as historical evidence, not treated as product failure."
+  }
+}

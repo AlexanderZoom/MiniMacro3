@@ -1,0 +1,20 @@
+{
+  "run": 55,
+  "timestamp_utc": "2026-10-15T08:02:59.915348+00:00",
+  "static_audit": "PASS",
+  "production_files": 83,
+  "max_handwritten_production_lines": 661,
+  "exceeds_800": 0,
+  "architectural_core_to_automation": "NONE",
+  "csproj_xml": "PASS",
+  "workflow_yaml": "PASS",
+  "bash_syntax": "PASS",
+  "git_diff_whitespace": "PASS",
+  "dotnet_build": "NOT_EXECUTED",
+  "dotnet_format": "NOT_EXECUTED",
+  "roslyn_analyzers": "NOT_EXECUTED",
+  "full_quality_gate": "NOT_PASSED",
+  "remote_previous_build": "PASS_WITH_5_CS8602_WARNINGS",
+  "cs8602_warning_fixes_authored": 5,
+  "corrected_source_dotnet_build": "NOT_EXECUTED"
+}

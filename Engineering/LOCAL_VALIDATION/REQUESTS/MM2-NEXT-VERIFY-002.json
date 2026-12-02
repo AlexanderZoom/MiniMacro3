@@ -1,0 +1,9 @@
+{
+  "schema": "mm2-local-validation-request/v1",
+  "task_id": "MM2-NEXT-VERIFY-002",
+  "attempt": 2,
+  "commit": "70df1dc51e47d2f98c38f1dac66ff68e177fe556",
+  "checks": [
+    "mm2-max-gate"
+  ]
+}

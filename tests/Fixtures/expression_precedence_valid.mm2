@@ -1,0 +1,4 @@
+# A single expression must honor precedence and grouping.
+log text(10 - 3 - 2)
+log text(2 + 3 * 4)
+log text((2 + 3) * 4)

@@ -1,0 +1,39 @@
+{
+  "run": 55,
+  "timestamp_utc": "2026-10-15T08:02:59.915348+00:00",
+  "new_smoke_cases_authored": 3,
+  "new_case_names": [
+    "Host maintenance snapshot reports exact paused and terminal states",
+    "Host maintenance wait cancellation cannot strand queued physical callers"
+  ],
+  "compile_blocker_fixed": "HostSessionAdmissionSnapshot constructor now accepts seventh isInMaintenance argument, matching call site and property assignment",
+  "prior_local_unpublished_p1_commit_count": 9,
+  "prior_remote_ci_failures": "5 stale fixture expectations, corrected in local ancestor c9162bb, still require exact-SHA native verification",
+  "native_build": "NOT_EXECUTED",
+  "native_smoke": "NOT_EXECUTED",
+  "native_coreconsumer": "NOT_EXECUTED",
+  "native_cli": "NOT_EXECUTED",
+  "first_remote_ci_run_id": 38703037923,
+  "first_remote_ci_sha": "737b69ff13d6f468be3db253c54148635ff130e4",
+  "first_remote_ci_build": "PASS",
+  "first_remote_ci_smoke_passed": 748,
+  "first_remote_ci_smoke_failed": 4,
+  "ci_failures": [
+    "faulting cancellation callback diagnostic priority",
+    "faulting callback fanout diagnostic priority",
+    "host unsafe cleanup now correctly rejects with MM2-E-HOST-RECOVERY",
+    "late host admission race before async cancellation dispatch"
+  ],
+  "corrective_actions": [
+    "redacted callback failure checked before unsafe recovery latch",
+    "sync cancellation intent visible to runtime before async token callbacks",
+    "strict quarantine regression expected code corrected",
+    "added blocked-callback late-admission negative E2E"
+  ],
+  "corrected_source_dotnet_build": "NOT_EXECUTED",
+  "corrected_source_smoke": "NOT_EXECUTED",
+  "corrected_source_coreconsumer": "NOT_EXECUTED",
+  "corrected_source_cli": "NOT_EXECUTED",
+  "connector_write": "BLOCKED_PERMISSION_CONNECTOR_SAFETY",
+  "warning_fixes_authored": 5
+}

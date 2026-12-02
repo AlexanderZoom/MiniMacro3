@@ -1,0 +1,4 @@
+# Both bindings coexist; a strict 5-byte live limit must stop before logging.
+local first = "abc"
+local second = "def"
+log "memory-ok"

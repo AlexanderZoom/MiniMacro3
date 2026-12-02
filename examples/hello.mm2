@@ -1,0 +1,7 @@
+# Implicit entry: this file is a standalone named macro when a host assigns its name
+local count = 0
+repeat 3 {
+    count = count + 1
+    log "Count: " + text(count)
+    wait 50ms
+}

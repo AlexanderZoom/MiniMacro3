@@ -1,0 +1,24 @@
+{
+  "run": 53,
+  "timestamp_utc": "2026-10-15T07:15:53.998448+00:00",
+  "smoke_cases_newly_authored": 7,
+  "coreconsumer_groups_newly_authored": 1,
+  "scenarios": [
+    "owner cancellation + late physical lease safely returned",
+    "owner cancellation + late null not misreported busy",
+    "overall deadline + late physical lease refused",
+    "maintenance cancels noncooperative host then drains before update",
+    "overall deadline + late null preserves budget fault",
+    "unsafe late lease disposal quarantines catalog",
+    "host-only timeout + late null preserves timeout",
+    "independent Core-only consumer verifies cancellation, host reuse"
+  ],
+  "native_script": "bash scripts/ci-dotnet.sh",
+  "native_script_exit_code": 127,
+  "native_build": "NOT_EXECUTED",
+  "native_smoke": "NOT_EXECUTED",
+  "native_coreconsumer": "NOT_EXECUTED",
+  "native_cli": "NOT_EXECUTED",
+  "positive_negative_e2e": "AUTHORED_NOT_EXECUTED",
+  "prior_ci_not_evidence_for_this_sha": true
+}

@@ -1,0 +1,6 @@
+# No log is permitted: known invalid operand must fail before execution.
+log "SHOULD-NOT-RUN-PARTIAL-OPERAND"
+proc Broken(dynamicValue) {
+    return dynamicValue and 1
+}
+run Broken(true)

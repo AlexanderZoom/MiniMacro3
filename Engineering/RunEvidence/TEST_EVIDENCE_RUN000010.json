@@ -1,0 +1,25 @@
+{
+  "github_commit_sha": "eb9657f971ee69d8e75b9f1a421c02675d9d2568",
+  "github_ci_run_id": 38490306254,
+  "job_id": 115613667051,
+  "url": "https://github.com/AlexanderZoom/MiniMacro2/actions/runs/38490306254",
+  "runner": "GitHub Actions Linux .NET 8",
+  "restore": "PASS",
+  "build": "PASS_5_PROJECTS_0_WARNINGS_0_ERRORS",
+  "smoke": {
+    "passed": 101,
+    "failed": 0,
+    "skipped": 0,
+    "positive_negative_mock_e2e": true
+  },
+  "core_consumer": "PASS: atomic provider batch, UTF-8 compile, metadata, execution, types, rollback",
+  "cli": "PASS: positive hello, invalid UTF8 exit2, BOM positive",
+  "marker": "FULL_LINUX_CI_PASS (build, smoke, negative, CoreConsumer, CLI positive+negative)",
+  "prior_failures": {
+    "38489975275": "FAIL build: malformed bracket in CoreConsumer provider descriptor array; fixed at 5171ae99",
+    "38490153737": "FAIL 100 PASS 1 FAIL: provider unload refusal diagnostic string regression; fixed at eb9657f9"
+  },
+  "sdk_locally": "NOT_INSTALLED",
+  "dotnet_format": "NOT_EXECUTED",
+  "github_billing": "UNKNOWN"
+}

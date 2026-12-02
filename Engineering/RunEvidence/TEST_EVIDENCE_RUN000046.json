@@ -1,0 +1,41 @@
+{
+  "run": 46,
+  "timestamp_utc": "2026-10-15T04:10:11.771991+00:00",
+  "previous_verified_local_head": "852ab5ffb0c5594412a257f7c380aad94f28392c",
+  "github_main_sha": "85084c99dd2ace28e437eacc6e1e8b827d981eca",
+  "github_main_ci_run_id": 38664621053,
+  "github_main_ci_conclusion": "failure",
+  "github_main_ci_smoke_passed": 654,
+  "github_main_ci_smoke_failed": 5,
+  "acceptance_done_historical": 9,
+  "acceptance_total": 76,
+  "new_done": 0,
+  "project_complete": false,
+  "account_included_minutes_remaining": "UNKNOWN",
+  "minimacro2_billable_usage": "UNKNOWN",
+  "new_smoke_cases_authored": 2,
+  "existing_smoke_case_hardened": 1,
+  "consumer_e2e_group_extended": 1,
+  "existing_ci_fixtures_corrected": 5,
+  "old_ci_failure_names": [
+    "Both dynamic branches return before sensitive command",
+    "Compound known true propagates else-free type",
+    "Else-if without final else keeps fallthrough type",
+    "Loop assignment is not promoted to definite type",
+    "Branch value mismatch faults at runtime without later effects"
+  ],
+  "fix_basis": [
+    "Avoid reserved registered function name as proc parameter",
+    "Known-true OR branch sets Number and must produce type error if used as Bool",
+    "Known-true else-if is not dynamic fallthrough",
+    "repeat 0 cannot change initial Number kind",
+    "Runtime fault fixture now uses real dynamic registered predicate to require runtime guard"
+  ],
+  "native_attempt_exit_code": 127,
+  "native_attempt_reason": "dotnet command not found",
+  "smoke_new_head": "NOT_EXECUTED",
+  "positive_negative_e2e_new_head": "NOT_EXECUTED",
+  "coreconsumer_new_head": "NOT_EXECUTED",
+  "cli_new_head": "NOT_EXECUTED",
+  "previous_ci_not_evidence_for_new_head": true
+}

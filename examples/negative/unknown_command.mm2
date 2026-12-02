@@ -1,0 +1,2 @@
+log "NEVER-RUN"
+nonexistent_plugin "data"

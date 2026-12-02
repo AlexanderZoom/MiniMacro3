@@ -1,0 +1,5 @@
+# Host-defined provider, not a bundled audio implementation.
+audio_play "alert.wav"
+if audio_ready("Speakers") {
+    log "available"
+}

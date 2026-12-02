@@ -1,0 +1,49 @@
+{
+  "project": "MiniMacro2",
+  "run": 10,
+  "stage": "M7_ATOMIC_PROVIDER_INSTALL_REPLACEMENT_AND_STRICT_UTF8_CORE_API",
+  "status": "IN_PROGRESS_NATIVE_CI_PASSED",
+  "project_complete": false,
+  "done_count": 9,
+  "acceptance_total": 76,
+  "done_ids": [
+    "LEX-01",
+    "LEX-02",
+    "EXE-06",
+    "EXE-07",
+    "HOST-01",
+    "OPS-02",
+    "OPS-03",
+    "OPS-04",
+    "OPS-05"
+  ],
+  "github_main_sha": "eb9657f971ee69d8e75b9f1a421c02675d9d2568",
+  "github_parent_shas": [
+    "b67c02b39bb888f5463f30ab5960a2822c61c81a",
+    "07e858ec250b190d5381f36a39bc2dc3b370e740",
+    "5171ae99b05ef6ea6a87741e027fe9211e027f6a"
+  ],
+  "github_tree_sha": "00ba62b78e591d6f051ebca1bbcd23f9ff12f9dc",
+  "github_ci_run_id": 38490306254,
+  "github_ci_job_id": 115613667051,
+  "github_ci": "PASS",
+  "release_build": "PASS_0_WARNINGS_0_ERRORS",
+  "smoke_passed": 101,
+  "smoke_failed": 0,
+  "smoke_skipped": 0,
+  "new_smoke_cases": 20,
+  "consumer": "PASS_ATOMIC_UTF8_ROLLBACK",
+  "cli": "PASS_POSITIVE_NEGATIVE_UTF8_BOM",
+  "dotnet_format": "NOT_EXECUTED",
+  "static_audit": "PASS_38_PRODUCTION_FILES_MAX_230_ACCEPTANCE_76",
+  "quality_gate": "NOT_PASSED",
+  "account_included_minutes_remaining": "UNKNOWN",
+  "minimacro2_billable_usage": "UNKNOWN",
+  "previous_failed_ci_runs": [
+    38489975275,
+    38490153737
+  ],
+  "scheduler_task_id": "6ace819084e88191987519b953cc603e",
+  "local_source_commit": "0d860d05787770a3443195dca29ed0c6074019f9",
+  "timestamp_utc": "2026-10-14T00:30:44.069471+00:00"
+}

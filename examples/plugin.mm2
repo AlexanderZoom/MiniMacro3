@@ -1,0 +1,5 @@
+# Requires external command provider registered before compilation
+beep "ok"
+if audio_ready("Speakers") {
+    log "External plugin predicate is ready"
+}

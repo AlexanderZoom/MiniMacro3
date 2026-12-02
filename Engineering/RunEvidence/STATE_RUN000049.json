@@ -1,0 +1,23 @@
+{
+  "run": 49,
+  "timestamp_utc": "2026-10-15T05:08:17.261637+00:00",
+  "parent_run": 48,
+  "parent_head": "374301b651ff12da386b102572edb487a8921595",
+  "local_head": "SEE_IMMUTABLE_MANIFEST_RUN000049",
+  "github_main_sha": "85084c99dd2ace28e437eacc6e1e8b827d981eca",
+  "published": false,
+  "github_write_status": "BLOCKED_PERMISSION_PREVIOUSLY_REPORTED_NO_NEW_WRITE_ATTEMPT",
+  "acceptance_confirmed_historical": 9,
+  "acceptance_total": 76,
+  "new_confirmed_done": 0,
+  "project_complete": false,
+  "stage": "ASYNC_CAPACITY_WAIT_QUEUE_AND_PUBLIC_OPTIONS",
+  "native_build": "NOT_EXECUTED",
+  "native_smoke": "NOT_EXECUTED",
+  "native_coreconsumer": "NOT_EXECUTED",
+  "native_cli": "NOT_EXECUTED",
+  "quality_gate": "OPEN_NATIVE_REQUIRED",
+  "billing_included_minutes_remaining": "UNKNOWN",
+  "billing_minimacro2_usage": "UNKNOWN",
+  "next_large_p1": "Reconcile GitHub bridge and execute exact-SHA native .NET CI, fix compile errors, extend lifecycle/provider cancellation fairness and integration"
+}

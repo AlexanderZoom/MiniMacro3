@@ -1,0 +1,23 @@
+{
+  "run": 49,
+  "timestamp_utc": "2026-10-15T05:08:17.261637+00:00",
+  "sdk_available": false,
+  "local_ci_attempt_exit_code": 127,
+  "local_ci_attempt_reason": "dotnet: command not found",
+  "last_published_github_ci": {
+    "sha": "85084c99dd2ace28e437eacc6e1e8b827d981eca",
+    "run_id": 38664621053,
+    "conclusion": "failure",
+    "smoke_pass": 654,
+    "smoke_fail": 5
+  },
+  "authored_new_smoke_scenarios": 10,
+  "authored_independent_consumer_e2e": true,
+  "new_smoke": "NOT_EXECUTED",
+  "new_consumer": "NOT_EXECUTED",
+  "new_cli": "NOT_EXECUTED",
+  "negative_tests": "NOT_EXECUTED",
+  "build": "NOT_EXECUTED",
+  "static_lint": "PASS",
+  "claim_of_native_success": false
+}

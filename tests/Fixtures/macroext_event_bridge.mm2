@@ -1,0 +1,6 @@
+# Standalone MacroExt-shaped callback order (no real OS input)
+key "Ctrl+S"
+click 5, 7
+move 8, 9
+scroll -120
+type "hello"

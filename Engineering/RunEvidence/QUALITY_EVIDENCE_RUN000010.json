@@ -1,0 +1,22 @@
+{
+  "engineering_standard_sha256": "e34422270fe7c6865f2299e0f95533aafe08177b7cb6f6677d4b78e9e911d502",
+  "p0_quota_policy_sha256": "320e86c427e24fa9b8363ab08681568bbc74415e5813598f4b9fbdd5714391cc",
+  "large_run_policy_sha256": "8d2f8e90a3accafaf5ff0541b6e81276f70acdc2da33014902d477387afc2a4f",
+  "static_source_limit": "PASS_38_FILES_MAX_230_LINES",
+  "module_boundaries": "PASS: Core no Automation/FastFingers reference",
+  "source_git_diff_check": "PASS",
+  "bash_syntax": "PASS",
+  "csproj_xml": "PASS",
+  "native_dotnet_build": "PASS_0_WARNINGS_0_ERRORS",
+  "native_smoke": "PASS_101_OF_101",
+  "consumer": "PASS",
+  "cli": "PASS",
+  "dotnet_format": "NOT_EXECUTED",
+  "code_quality_gate": "NOT_PASSED",
+  "limits": [
+    "Cooperative host cancellation only; cannot forcibly terminate hostile in-process plugin",
+    "No Windows GUI / OS-integration certification",
+    "4/76 other clauses evidence remains unreviewed; full 76 audit incomplete"
+  ],
+  "architecture_review": "Transactional candidate copy validates names, stable IDs, versions before mutating live registry; Active registry leases forbid changing/unloading provider; compiled identity/generation invalidates after upgrade. Automation packs collected then published once; Core decoder strict UTF-8 without OS UI dependencies."
+}

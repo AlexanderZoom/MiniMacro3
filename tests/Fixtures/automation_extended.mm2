@@ -1,0 +1,10 @@
+keydown "Ctrl"
+keyup "Ctrl"
+type "hello"
+move 5, 6
+scroll -120
+if window_active("Editor") {
+    log pixel(1, 2)
+}
+sr_execute("Ready", "start")
+log sr_result("Ready", "box", "read")

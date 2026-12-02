@@ -1,0 +1,3 @@
+keydown "Ctrl"
+wait 5s
+keyup "Ctrl"

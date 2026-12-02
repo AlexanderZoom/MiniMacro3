@@ -1,0 +1,23 @@
+{
+  "run": 57,
+  "timestamp_utc": "2026-10-15T08:39:15.909619+00:00",
+  "new_smoke_scenarios_authored": 7,
+  "new_smoke_names": [
+    "Forward declaration chain dispatches without repeated name scans",
+    "Entry-specific preflight never uses another entry cached capabilities",
+    "Implicit script preflight separate from selectable macros",
+    "Shared compiled program admits 48 overlapping isolated entries and hosts",
+    "Cached preflight cannot bypass catalog revision checks",
+    "Invalid and case-mismatched entry names cannot populate preflight bypass",
+    "Large uncalled procedure catalog no extra host requirements"
+  ],
+  "coreconsumer_scenarios": "Independent Core-only entry authorization, revocation, catalog upgrade, fresh compile and 16 parallel hosts",
+  "native_build": "NOT_EXECUTED_SDK_MISSING",
+  "native_smoke": "NOT_EXECUTED_SDK_MISSING",
+  "native_coreconsumer": "NOT_EXECUTED_SDK_MISSING",
+  "native_cli": "NOT_EXECUTED_SDK_MISSING",
+  "last_remote_ci_run_id": 38703037923,
+  "last_remote_ci_sha": "737b69ff13d6f468be3db253c54148635ff130e4",
+  "last_remote_ci": "FAIL_748_PASS_4_FAIL_UNRELATED_SHA",
+  "new_done": 0
+}

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/MiniMacro2.Core/MiniMacro2.Core.csproj" />
+    <ProjectReference Include="../../src/MiniMacro2.Automation/MiniMacro2.Automation.csproj" />
+    <ProjectReference Include="../../src/MiniMacro2.Storage/MiniMacro2.Storage.csproj" />
+    <ProjectReference Include="../../src/MiniMacro2.Coordination/MiniMacro2.Coordination.csproj" />
+    <ProjectReference Include="../../src/MiniMacro2.Compatibility/MiniMacro2.Compatibility.csproj" />
+  </ItemGroup>
+</Project>

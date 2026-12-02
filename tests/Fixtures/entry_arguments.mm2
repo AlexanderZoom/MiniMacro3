@@ -1,0 +1,12 @@
+macro Greet(name, count = 2) {
+    log name
+    log text(count + 1)
+    return true
+}
+
+macro Waiter(enabled, delay = 5ms) {
+    if enabled {
+        wait delay
+        log "tick"
+    }
+}

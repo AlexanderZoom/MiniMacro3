@@ -1,0 +1,2 @@
+log "SHOULD-NOT-RUN"
+local a١ = 3

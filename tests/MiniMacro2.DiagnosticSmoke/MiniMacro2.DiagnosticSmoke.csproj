@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/MiniMacro2.Core/MiniMacro2.Core.csproj" />
+    <Compile Include="../MiniMacro2.Smoke/DiagnosticQualityTests.cs" Link="DiagnosticQualityTests.cs" />
+    <Compile Include="../MiniMacro2.CoreConsumer/CoreConsumerDiagnosticQualityChecks.cs" Link="CoreConsumerDiagnosticQualityChecks.cs" />
+    <Content Include="../../src/MiniMacro2.Core/**/*.cs" Link="CompilerSources/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../docs/DIAGNOSTIC_REFERENCE.md" Link="DiagnosticReference/DIAGNOSTIC_REFERENCE.md" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

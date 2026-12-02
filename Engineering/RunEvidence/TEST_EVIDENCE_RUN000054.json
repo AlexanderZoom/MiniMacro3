@@ -1,0 +1,29 @@
+{
+  "run": 54,
+  "timestamp_utc": "2026-10-15T07:39:00.892715+00:00",
+  "smoke_cases_newly_authored": 11,
+  "coreconsumer_groups_newly_authored": 1,
+  "scenarios": [
+    "idle reversible maintenance",
+    "active lease full drain",
+    "all FIFO waiters refused",
+    "idempotent maintenance disposal",
+    "exclusive ownership / parallel request rejection",
+    "pending maintenance cancellation resumes admission",
+    "pre-cancelled request leaves gate untouched",
+    "irreversible shutdown after exclusive lease",
+    "shutdown supersedes pending maintenance",
+    "host isolation",
+    "32 cancellation-shutdown races",
+    "real compiled and executed macro on host before/during/after maintenance",
+    "independent Core-only consumer macro"
+  ],
+  "native_script": "bash scripts/ci-dotnet.sh",
+  "native_script_exit_code": 127,
+  "native_build": "NOT_EXECUTED",
+  "native_smoke": "NOT_EXECUTED",
+  "native_coreconsumer": "NOT_EXECUTED",
+  "native_cli": "NOT_EXECUTED",
+  "positive_negative_e2e": "AUTHORED_NOT_EXECUTED",
+  "prior_ci_not_evidence_for_this_sha": true
+}
