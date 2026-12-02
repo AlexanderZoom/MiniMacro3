@@ -399,3 +399,53 @@ checkpoint must make `ExpressionTypeInference` honor the same
 precedence and all default MM3 behavior. It requires a new major-3 version and
 exact-SHA Local Validator acceptance before FF4 integration continues.
 
+## F3 FF4 diagnostic-parity compatibility checkpoint 3.0.3
+
+Executable checkpoint:
+
+`7d839c630d77b13f4c27968d3bd019f7f838d8b2`
+
+Version:
+
+- `VersionPrefix = 3.0.3`;
+- `PackageVersion = 3.0.3`;
+- `FileVersion = 3.0.3.0`;
+- stable `AssemblyVersion = 1.0.0.0` remains unchanged.
+
+Blocker resolved:
+
+The accepted 3.0.2 FF4 compatibility compiler suppressed semantic admission of
+the seven standalone next-stage fallback built-ins, but
+`ExpressionTypeInference` still assigned their standalone MM3 return types.
+That could add secondary static-type diagnostics which the frozen FF4 embedded
+engine never emitted for an unknown function.
+
+The 3.0.3 change is limited to that diagnostic-parity boundary:
+
+- `SemanticChecker` passes the existing `allowNextStageBuiltins` policy to
+  `ExpressionTypeInference`;
+- `ExpressionTypeInference` preserves its existing default constructor
+  behavior and receives an internal compatibility-aware overload;
+- provider function type metadata still has precedence over fallback built-ins;
+- only after provider lookup, compatibility mode treats the same seven
+  next-stage fallback names as unknown-typed;
+- the exact seven-name predicate is shared with `SemanticChecker` rather than
+  duplicated;
+- runtime builtin implementations, command registry, providers, editor
+  metadata and default `new MacroCompiler()` behavior are unchanged.
+
+Targeted smoke additions prove diagnostic parity for both return-kind classes:
+
+- `type_of(1) - 1` retains `MM2-E-UNKNOWN-FUNCTION` without leaking the
+  standalone String type into an extra `MM2-E-BINARY-TYPE`;
+- `if bit_and(1, 1) { ... }` retains `MM2-E-UNKNOWN-FUNCTION` without
+  leaking the standalone Number type into an extra
+  `MM2-E-CONDITION-TYPE`.
+
+The previously accepted 3.0.2 default next-stage behavior and provider-shadow
+coverage remain unchanged.
+
+Acceptance is pending an exact-SHA Local Validator result for
+`7d839c630d77b13f4c27968d3bd019f7f838d8b2`. No PASS is inferred from the
+commit itself or from GitHub Actions.
+
