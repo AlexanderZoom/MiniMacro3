@@ -21,7 +21,7 @@ Completed:
 - version progression requirement defined;
 - validator adaptation requirement defined.
 - owner-supplied FF3 validator 0.4.7 adapted into FF4/MM3 Local Validator 1.0.0.
-- validator package SHA-256: `daa1212ed94e148137241793373fb3e9ccadcb8cbdc4bf132372cabbed38f2f0`.
+- validator package SHA-256: `888c91d5f37bb3ae7710861e5188b92dd445695b109459bdc80afc8f069f28a1`.
 - MM3 gate 1.0.1 prepared with existing behavioral CI reuse and history-based version enforcement.
 - baseline bootstrap now verifies exact source Git blob SHA and file mode.
 
