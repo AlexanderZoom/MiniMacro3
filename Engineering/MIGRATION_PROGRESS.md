@@ -1,6 +1,6 @@
 # MiniMacro3 migration progress
 
-Status: PREPARATION / MM3 BASELINE IMPORT ACCEPTED / VALIDATOR WINDOWS ACCEPTANCE PENDING
+Status: PREPARATION / MM3 BASELINE IMPORT ACCEPTED / VALIDATOR 1.0.2 WINDOWS/E2E ACCEPTED
 
 Frozen source:
 `AlexanderZoom/MiniMacro2@0c45eed25d8a2b7d605f6c97af42f478c5e4037d`
@@ -114,3 +114,45 @@ Version 1.0.2 adds human-readable runtime status without changing FF4/MM3 produc
 The validator remains installed as two independent instances (`C:\FF4Validator` and `C:\MM3Validator`). The package is stored only once in the FF4 master migration repository to avoid divergent duplicate package copies.
 
 Windows runtime acceptance for validator 1.0.2 is still pending. Do not infer PASS from package creation or repository storage.
+
+
+## Local Validator 1.0.2 Windows/E2E acceptance
+
+Owner Windows VM acceptance completed on 2026-12-02.
+
+Observed runtime startup:
+
+- installed `C:\MM3Validator\LocalValidator.ps1` reports `$script:Version = '1.0.2'`;
+- direct `-Init` created `runtime/current-status.txt`;
+- MM3 reached `PROJECT=MM3 TASK=- ATTEMPT=0 STATUS=IDLE`;
+- watchdog/Scheduled Task chain remained live after restart.
+
+End-to-end request/result transport was then exercised through the normal GitHub flow:
+
+- request: `MM3-LOCAL-CI-001`, attempt 1;
+- requested executable SHA: `4197cd1e6bc93ffa3428ccec44d1d611aed2001a`;
+- requested bundle: `mm3-ci-gate`;
+- request commit: `a21bfa0e278066e1baf5406f1dd62eb31ce852c2`;
+- validator version in saved result: `1.0.2`;
+- saved result was successfully published to `mm3-validation-results`.
+
+The saved result status is intentionally **FAIL**, not infrastructure failure:
+`MM3Gate.ps1` rejected the still-frozen legacy `VersionPrefix 1.2.0`
+because MiniMacro3 requires major version 3 before the migration gate may pass.
+This confirms that request discovery, exact-SHA checkout, check execution,
+failure capture, result publication and validator-version reporting all work
+end to end.
+
+Therefore Local Validator 1.0.2 Windows/E2E infrastructure acceptance is
+**PASS**. No MiniMacro3 product-gate PASS is inferred from this checkpoint.
+
+Two validator-update defects were discovered during installation and remain
+separate follow-up infrastructure work:
+
+- `InstallAutostart.ps1` is too strict when replacing a Scheduled Task created
+  by an earlier validator version;
+- replacing validator files does not by itself guarantee termination of the
+  already-running old Host/Watchdog/Worker process tree.
+
+These defects do not invalidate the accepted request/result execution path,
+but future validator package upgrades must not rely on manual process cleanup.
