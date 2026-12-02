@@ -191,3 +191,28 @@ Harness-only correction commit:
 The correction only adds `MiniMacro2.DiagnosticSmoke` to the expected project inventory. MiniMacro3 executable inputs and version remain unchanged at `3.0.0`.
 
 GitHub Actions evidence is diagnostic only; acceptance still requires the saved local-validator result for an exact SHA.
+
+
+## M1 migration checkpoint 3.0.1
+
+The local validator rejected the harness-correction checkpoint because migration policy treats `tools/check_quality_gate.py` as an executable checkpoint input. This is expected enforcement, not a product regression.
+
+The subsequent smoke run also demonstrated that `VersionMetadataTests` still expected the legacy package version `1.2.0`; only that generation-version expectation was updated while stable compatibility assertions remain unchanged:
+
+- AssemblyVersion remains `1.0.0.0`;
+- language engine routing remains `"2"`;
+- existing provider protocol versions remain unchanged.
+
+Monotonic version checkpoint:
+
+`1130cd3d65040e0c77b58045bd19c678af111942`
+
+Version:
+
+- `VersionPrefix = 3.0.1`
+- `PackageVersion = 3.0.1`
+- `FileVersion = 3.0.1.0`
+
+No runtime source logic or MiniMacro semantics changed in this checkpoint.
+
+Acceptance requires a saved Local Validator result for this exact SHA.
