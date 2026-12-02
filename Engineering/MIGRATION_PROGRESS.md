@@ -19,7 +19,11 @@ Completed:
 - frozen MiniMacro2 SHA identified;
 - migration-only rules written;
 - version progression requirement defined;
-- validator adaptation requirement defined.\n- owner-supplied FF3 validator 0.4.7 adapted into FF4/MM3 Local Validator 1.0.0.\n- validator package SHA-256: `daa1212ed94e148137241793373fb3e9ccadcb8cbdc4bf132372cabbed38f2f0`.\n- MM3 gate 1.0.1 prepared with existing behavioral CI reuse and history-based version enforcement.\n- baseline bootstrap now verifies exact source Git blob SHA and file mode.
+- validator adaptation requirement defined.
+- owner-supplied FF3 validator 0.4.7 adapted into FF4/MM3 Local Validator 1.0.0.
+- validator package SHA-256: `daa1212ed94e148137241793373fb3e9ccadcb8cbdc4bf132372cabbed38f2f0`.
+- MM3 gate 1.0.1 prepared with existing behavioral CI reuse and history-based version enforcement.
+- baseline bootstrap now verifies exact source Git blob SHA and file mode.
 
 Not yet complete:
 - full byte-for-byte baseline import;
