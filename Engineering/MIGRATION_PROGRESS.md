@@ -86,3 +86,31 @@ Changes are intentionally limited to validator infrastructure: both config templ
 Windows runtime acceptance remains pending until both restarted watchdog stacks stay alive and LocalValidator processes are observed after applying the corrected config.
 
 The same 1.0.1 package also changes only validator autostart arguments to include `-WindowStyle Hidden`, removing the visible watchdog consoles seen during restart acceptance.
+
+
+## Local Validator 1.0.2 package retention and task status
+
+Canonical validator package is now stored in the FastFingers4 repository:
+
+`Engineering/LOCAL_VALIDATION/packages/FF4-MM3-LocalValidator-1.0.2.zip`
+
+SHA-256:
+
+`3ccc01e6e8089e8bf80edb00fd3108c517dce2312f696482c07c976aefc50ce7`
+
+Repository storage verification compared the complete base64 representation of the GitHub binary blob against the locally built package: exact match.
+
+The task/status implementation source is retained in the FastFingers4 master migration repository at:
+
+`Engineering/LOCAL_VALIDATION/validator-src/1.0.2/LocalValidator.ps1`
+
+Version 1.0.2 adds human-readable runtime status without changing FF4/MM3 product code:
+
+- current state: `runtime/current-status.txt`;
+- transition history: `runtime/status.log`;
+- each line includes UTC, project, task id, attempt, status, check, exact SHA, and detail;
+- states include IDLE, PREPARING, FETCHING, RUNNING, CHECK_PASS/FAIL/TIMEOUT/ERROR, PUBLISHING, and final PASS/FAIL/ERROR.
+
+The validator remains installed as two independent instances (`C:\FF4Validator` and `C:\MM3Validator`). The package is stored only once in the FF4 master migration repository to avoid divergent duplicate package copies.
+
+Windows runtime acceptance for validator 1.0.2 is still pending. Do not infer PASS from package creation or repository storage.
