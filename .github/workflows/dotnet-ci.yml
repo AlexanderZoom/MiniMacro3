@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   verify:
-    name: Linux .NET 8 build and executable tests
+    name: Linux .NET 10 build and executable tests
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     env:
@@ -36,10 +36,10 @@ jobs:
     steps:
       - name: Checkout sources
         uses: actions/checkout@v4
-      - name: Install .NET 8 SDK
+      - name: Install .NET 10 SDK
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: '10.0.x'
       - name: Restore, build and run all executable tests
         shell: bash
         run: |

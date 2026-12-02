@@ -1,14 +1,7 @@
-name: MiniMacro2 .NET Framework 4.8 consumer acceptance
+name: MiniMacro3 .NET Framework 4.8 consumer fixture (historical reference)
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'src/**'
-      - 'Directory.Build.props'
-      - 'tests/MiniMacro2.Net48Consumer/**'
-      - '.github/workflows/windows-net48.yml'
 
 permissions:
   contents: read
@@ -18,29 +11,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  net48-consumer:
+  historical-reference:
     runs-on: windows-2022
-    timeout-minutes: 10
-    env:
-      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
-      DOTNET_NOLOGO: '1'
+    timeout-minutes: 5
     steps:
       - name: Checkout sources
         uses: actions/checkout@v4
-      - name: Install .NET 8 SDK
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '8.0.x'
-      - name: Build and execute real .NET Framework 4.8 consumer
+      - name: Preserve legacy consumer evidence
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          dotnet --version
-          dotnet restore tests/MiniMacro2.Net48Consumer/MiniMacro2.Net48Consumer.csproj --verbosity minimal
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          dotnet build tests/MiniMacro2.Net48Consumer/MiniMacro2.Net48Consumer.csproj -c Release --no-restore --verbosity minimal -warnaserror
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $exe = Resolve-Path 'tests/MiniMacro2.Net48Consumer/bin/Release/net48/MiniMacro2.Net48Consumer.exe'
-          & $exe
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Write-Host 'NET48_WINDOWS_ACCEPTANCE_PASS'
+          $required = @(
+            'tests/MiniMacro2.Net48Consumer/MiniMacro2.Net48Consumer.csproj',
+            'tests/MiniMacro2.Net48Consumer/Program.cs'
+          )
+          foreach ($path in $required) {
+            if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
+              throw "Historical .NET Framework consumer fixture missing: $path"
+            }
+          }
+          Write-Host 'NET48_HISTORICAL_FIXTURE_RETAINED'
+          Write-Host 'MiniMacro3 active runtime targets .NET 10; this fixture is reference evidence only.'
