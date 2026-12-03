@@ -1,42 +1,31 @@
 # MiniMacro3 migration progress
 
-Status: M1 ACCEPTED / MINIMACRO3 .NET 10 BASELINE FROZEN FOR FF4 INTEGRATION
+## Current state
 
-Frozen source:
-`AlexanderZoom/MiniMacro2@0c45eed25d8a2b7d605f6c97af42f478c5e4037d`
+Status: M1 ACCEPTED / MINIMACRO3 3.0.3 .NET 10 BASELINE FROZEN FOR FF4 INTEGRATION
 
-Frozen legacy package version:
-`1.2.0`
+Current boundaries:
 
-Target:
-- MiniMacro3 generation;
-- .NET 10;
-- starting version `3.0.0`;
-- no language-semantic changes.
+- frozen legacy source: `AlexanderZoom/MiniMacro2@0c45eed25d8a2b7d605f6c97af42f478c5e4037d`, legacy package version `1.2.0`;
+- accepted MiniMacro3 executable checkpoint: `7d839c630d77b13f4c27968d3bd019f7f838d8b2`;
+- accepted product/package version: `3.0.3`, file version `3.0.3.0`;
+- target: `net10.0` for the active Core generation, with the dedicated Windows compatibility projects remaining on their defined Windows targets;
+- acceptance: `MM3-LOCAL-CI-006`, attempt 1, exact tested SHA `7d839c630d77b13f4c27968d3bd019f7f838d8b2`, validator `1.0.2`, **PASS**;
+- current `main`: `15745cdfd56708621b0275a863a1c99b218f5c53`;
+- compare from the accepted executable SHA to current `main`: three commits, changing only `Engineering/LOCAL_VALIDATION/REQUESTS/MM3-LOCAL-CI-006.json` and `Engineering/MIGRATION_PROGRESS.md`; executable delta is zero.
 
-Completed:
-- new repository initialized;
-- frozen MiniMacro2 SHA identified;
-- migration-only rules written;
-- version progression requirement defined;
-- validator adaptation requirement defined.
-- owner-supplied FF3 validator 0.4.7 adapted into FF4/MM3 Local Validator 1.0.0.
-- validator package SHA-256: `888c91d5f37bb3ae7710861e5188b92dd445695b109459bdc80afc8f069f28a1`.
-- MM3 gate 1.0.1 prepared with existing behavioral CI reuse and history-based version enforcement.
-- baseline bootstrap now verifies exact source Git blob SHA and file mode.
+Migration rule:
 
-Not yet complete:
-- exact-SHA MM3 product-gate validation for the .NET 10 migration candidate;
-- resolution of any compiler/runtime regressions demonstrated by that validation;
-- freeze of the accepted MiniMacro3 .NET 10 baseline for FastFingers4 integration.
+- MiniMacro semantics and accepted compatibility behavior remain frozen for FF4 integration.
+- Do not change MM3 merely to clean up or modernize code.
+- A further MM3 executable/package change requires a concrete FF4 migration blocker, a monotonic major-3 version increase above 3.0.3, and a new exact-SHA Local Validator PASS.
+- Physical mixed-DPI owner evidence remains explicitly unverified; no such PASS is inferred from CI-006.
 
 Next:
-1. create a validator request for exact candidate SHA `4e4e30753dbcae6a622163286e6c21321c4e83d3`;
-2. read the saved MM3 validator result JSON for that exact SHA;
-3. if validation fails, change only demonstrated .NET 10 compatibility blockers and increment the executable version again;
-4. after exact-SHA PASS, freeze the accepted MiniMacro3 .NET 10 baseline for FastFingers4;
-5. only then begin FastFingers4 framework migration.
 
+- keep MM3 frozen while FF4 F5 migration proceeds;
+- use the exact accepted 3.0.3 snapshot as the FF4 dependency authority;
+- reopen MM3 only if a demonstrated FF4 compatibility blocker cannot be solved without an MM3 change.
 
 ## Preparation note: Windows-safe baseline import
 
