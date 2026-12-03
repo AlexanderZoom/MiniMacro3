@@ -11,8 +11,8 @@ Current boundaries:
 - accepted product/package version: `3.0.3`, file version `3.0.3.0`;
 - target: `net10.0` for the active Core generation, with the dedicated Windows compatibility projects remaining on their defined Windows targets;
 - acceptance: `MM3-LOCAL-CI-006`, attempt 1, exact tested SHA `7d839c630d77b13f4c27968d3bd019f7f838d8b2`, validator `1.0.2`, **PASS**;
-- current `main`: `15745cdfd56708621b0275a863a1c99b218f5c53`;
-- compare from the accepted executable SHA to current `main`: three commits, changing only `Engineering/LOCAL_VALIDATION/REQUESTS/MM3-LOCAL-CI-006.json` and `Engineering/MIGRATION_PROGRESS.md`; executable delta is zero.
+- current `main`: `792943f0a3001d25c6d4dee06319fa77d0be18c7`;
+- compare from the accepted executable SHA to current `main`: four commits, changing only `Engineering/LOCAL_VALIDATION/REQUESTS/MM3-LOCAL-CI-006.json` and `Engineering/MIGRATION_PROGRESS.md`; executable delta is zero.
 
 Migration rule:
 
