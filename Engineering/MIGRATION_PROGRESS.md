@@ -11,8 +11,8 @@ Current boundaries:
 - accepted product/package version: `3.0.3`, file version `3.0.3.0`;
 - target: `net10.0` for the active Core generation, with the dedicated Windows compatibility projects remaining on their defined Windows targets;
 - acceptance: `MM3-LOCAL-CI-006`, attempt 1, exact tested SHA `7d839c630d77b13f4c27968d3bd019f7f838d8b2`, validator `1.0.2`, **PASS**;
-- current `main`: `792943f0a3001d25c6d4dee06319fa77d0be18c7`;
-- compare from the accepted executable SHA to current `main`: four commits, changing only `Engineering/LOCAL_VALIDATION/REQUESTS/MM3-LOCAL-CI-006.json` and `Engineering/MIGRATION_PROGRESS.md`; executable delta is zero.
+- source-of-truth recheck immediately before this documentation-only update: `main` was `7847d9dd12e4ce9ad058caab3dec54c955c7ba3c`;
+- compare from the accepted executable SHA to that pre-update head: five commits, changing only `Engineering/LOCAL_VALIDATION/REQUESTS/MM3-LOCAL-CI-006.json` and `Engineering/MIGRATION_PROGRESS.md`; executable delta is zero. This recovery update itself is documentation-only.
 
 Migration rule:
 
@@ -476,3 +476,15 @@ This exact SHA is now the frozen MiniMacro3 baseline for FastFingers4 F3.
 Further MM3 executable changes require a newly proven migration blocker, a new
 major-3 version and a new exact-SHA Local Validator PASS.
 
+
+
+## Emergency recovery source-of-truth recheck — 2026-12-03 10:08 UTC
+
+GitHub was re-read before any further MiniMacro3 executable change.
+
+- pre-update MM3 main: `7847d9dd12e4ce9ad058caab3dec54c955c7ba3c`;
+- accepted executable remains `7d839c630d77b13f4c27968d3bd019f7f838d8b2`, version `3.0.3` / file version `3.0.3.0`;
+- compare from accepted executable to pre-update main: five commits, only `Engineering/LOCAL_VALIDATION/REQUESTS/MM3-LOCAL-CI-006.json` and `Engineering/MIGRATION_PROGRESS.md`; executable delta zero;
+- result branch remains `061d0bea4ade7b97fab97642bfea63c28f840b93`, `MM3-LOCAL-CI-006 attempt 1`;
+- saved exact-SHA result remains PASS for `7d839c630d77b13f4c27968d3bd019f7f838d8b2` with validator 1.0.2;
+- MM3 therefore remains frozen for FF4 F5 work. No new MM3 executable/version checkpoint is justified by current evidence.
